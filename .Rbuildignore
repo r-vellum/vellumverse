@@ -11,3 +11,4 @@
 ^vignettes/articles$
 ^vignettes/\.quarto$
 ^vignettes/\.gitignore$
+^[.]?air[.]toml$

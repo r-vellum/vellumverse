@@ -34,7 +34,10 @@ vellumverse_conflicts <- function() {
   conflict_funs <- purrr_compact(conflict_funs)
 
   structure(
-    stats::setNames(conflict_funs, vapply(conflict_funs, function(x) x$name, character(1))),
+    stats::setNames(
+      conflict_funs,
+      vapply(conflict_funs, function(x) x$name, character(1))
+    ),
     class = "vellumverse_conflicts"
   )
 }
@@ -57,16 +60,29 @@ vellumverse_conflict_message <- function(x) {
     pkgs <- lapply(external, function(conflict) conflict$pkgs)
     others <- lapply(pkgs, function(p) p[-1])
     winner <- vapply(pkgs, function(p) p[[1]], character(1))
-    funs <- format(vapply(external, function(conflict) conflict$name, character(1)))
-    pkg_names <- vapply(others, function(p) {
-      paste0(cli::col_blue(p), collapse = ", ")
-    }, character(1))
+    funs <- format(vapply(
+      external,
+      function(conflict) conflict$name,
+      character(1)
+    ))
+    pkg_names <- vapply(
+      others,
+      function(p) {
+        paste0(cli::col_blue(p), collapse = ", ")
+      },
+      character(1)
+    )
 
     lines <- c(
       header,
       paste0(
-        cli::col_red(cli::symbol$cross), " ",
-        cli::col_blue(winner), "::", funs, " masks ", pkg_names
+        cli::col_red(cli::symbol$cross),
+        " ",
+        cli::col_blue(winner),
+        "::",
+        funs,
+        " masks ",
+        pkg_names
       )
     )
   }
@@ -83,15 +99,23 @@ family_conflict_line <- function(x) {
   winners <- vapply(x, function(conflict) conflict$pkgs[[1]], character(1))
   masked <- unique(unlist(lapply(x, function(conflict) conflict$pkgs[-1])))
   funs <- paste0(
-    cli::col_blue(winners), "::",
-    vapply(x, function(conflict) conflict$name, character(1)), "()"
+    cli::col_blue(winners),
+    "::",
+    vapply(x, function(conflict) conflict$name, character(1)),
+    "()"
   )
   paste0(
-    cli::col_cyan(cli::symbol$info), " ",
-    "Within the family, ", paste(funs, collapse = ", "),
-    " mask", if (length(x) == 1) "s" else "", " ",
-    paste(cli::col_blue(masked), collapse = ", "), "'s version",
-    if (length(x) == 1) "" else "s", " (by design)."
+    cli::col_cyan(cli::symbol$info),
+    " ",
+    "Within the family, ",
+    paste(funs, collapse = ", "),
+    " mask",
+    if (length(x) == 1) "s" else "",
+    " ",
+    paste(cli::col_blue(masked), collapse = ", "),
+    "'s version",
+    if (length(x) == 1) "" else "s",
+    " (by design)."
   )
 }
 
