@@ -8,13 +8,19 @@ vellumverse_attach_message <- function(to_load) {
     right = paste0("vellumverse ", package_version_string("vellumverse"))
   )
 
-  versions <- vapply(to_load, function(pkg) {
-    paste0(
-      cli::col_green(cli::symbol$tick), " ",
-      cli::col_blue(format(pkg)), " ",
-      cli::ansi_align(package_version_string(pkg), width = 12)
-    )
-  }, character(1))
+  versions <- vapply(
+    to_load,
+    function(pkg) {
+      paste0(
+        cli::col_green(cli::symbol$tick),
+        " ",
+        cli::col_blue(format(pkg)),
+        " ",
+        cli::ansi_align(package_version_string(pkg), width = 12)
+      )
+    },
+    character(1)
+  )
 
   # Lay the package/version cells out in as many columns as the console is wide.
   packages <- to_columns(versions)

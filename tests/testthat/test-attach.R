@@ -41,7 +41,9 @@ test_that("without vellumverse.quiet the banner names the packages", {
   local_mocked_bindings(
     core_unloaded = function() setdiff("vellum", attached),
     same_library = function(pkg) attached <<- c(attached, pkg),
-    vellumverse_conflicts = function() structure(list(), class = "vellumverse_conflicts"),
+    vellumverse_conflicts = function() {
+      structure(list(), class = "vellumverse_conflicts")
+    },
     vellumverse_conflict_message = function(x) NULL,
     # expect_message() widens cli's console to integer.max, which a rule
     # cannot render; the banner's own layout is tested above.
@@ -69,7 +71,11 @@ test_that("conflicts inside the family are summarised on one line", {
   msg <- cli::ansi_strip(vellumverse_conflict_message(x))
   expect_length(msg, 1L)
   expect_match(msg, "Within the family")
-  expect_match(msg, "vellumplot::pdf_pages(), vellumplot::render_all()", fixed = TRUE)
+  expect_match(
+    msg,
+    "vellumplot::pdf_pages(), vellumplot::render_all()",
+    fixed = TRUE
+  )
   expect_match(msg, "mask vellum's versions (by design)", fixed = TRUE)
   expect_false(any(grepl("Conflicts", msg)))
 })
