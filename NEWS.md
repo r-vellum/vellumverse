@@ -40,7 +40,8 @@
 
 * Requires vellumplot 0.25.0: text layout uses the theme's font, face and
   weight everywhere, facet strip text is clipped to its strip
-  (`theme(strip.clip =)`), and `theme()` follows `options(vellumplot.brand)`.
+  (`theme(strip.clip =)`), and `theme()` on an unthemed plot follows
+  `options(vellumplot.brand)` at draw time.
 
 # vellumverse 0.3.25
 
@@ -60,7 +61,9 @@
 # vellumverse 0.3.22
 
 * Requires vellum 0.15.0, vellumplot 0.22.0 and vellumwidget 0.19.1.
-  vellumplot 0.22.0 has breaking changes; see its NEWS.
+* vellumplot 0.22.0 has breaking changes: a length-1 variable passed to a mark
+  argument is a constant, `inset()` honours `align_to` (default `"panel"`),
+  and `theme_void()` has no plot margin.
 
 # vellumverse 0.3.21
 
@@ -83,7 +86,8 @@
 
 * Requires vellum 0.14.0, vellumplot 0.19.0 and vellumwidget 0.18.0, which
   together bring keyed tweens with enter and exit fades, `anim_frame()`,
-  `.apng` output, and play, pause and scrubbing in the widget.
+  `.apng` output, and play, pause and scrubbing in the widget. vellumplot
+  drops unused factor levels from legends.
 
 # vellumverse 0.3.17
 
@@ -118,7 +122,10 @@
 
 * Requires vellum 0.10.1, vellumplot 0.16.0 and vellumwidget 0.13.1.
   vellumplot adds `element_geom()` so themes set the default colours of
-  unmapped marks, and changes several defaults (see its NEWS).
+  unmapped marks.
+* vellumplot 0.16.0 changes defaults: dodging splits each x between the groups
+  present there, discrete alpha, size and linewidth group a layer, and default
+  element keys name the panel, layer and row.
 
 # vellumverse 0.3.11
 
@@ -160,7 +167,8 @@
 # vellumverse 0.3.5
 
 * Requires vellumplot 0.11.0, which brings the `group` aesthetic, dodge and
-  stack for every mark, and ggplot2 `color`/`fill` semantics on box plots.
+  stack for every mark, and ggplot2 `color`/`fill` semantics on box plots,
+  violins and ridgelines.
 
 # vellumverse 0.3.4
 
