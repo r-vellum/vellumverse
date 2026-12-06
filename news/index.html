@@ -65,194 +65,155 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="vellumverse-development-version">vellumverse (development version)<a class="anchor" aria-label="anchor" href="#vellumverse-development-version"></a></h2>
 <div class="section level3">
+<h3 id="minor-improvements-and-fixes-development-version">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-development-version"></a></h3>
+<ul><li>vellumverse requires vellumplot 0.25.1.9000, for <code>vconcat(heights =)</code> and figure titles in unaligned compositions.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
-<ul><li>Coming from ggplot2 now says lines, paths and steps count a missing value in the “Removed n rows containing missing values” warning, as areas and ribbons do, since vellumplot counts their gap rows (VP-170). The note that lines didn’t warn yet is gone (D-38).</li>
-<li>Coming from ggplot2 catches up with vellumplot’s composition and label fixes. The patchwork table maps <code>plot_layout(heights =)</code> to <code>vconcat(heights =)</code> and <code>plot_layout(widths =)</code> to <code>hconcat(widths =)</code>, and the notes saying neither exists and that unaligned compositions draw no figure title are gone. A new “Combining plots” section renders a <code>vconcat(heights =)</code> with a faceted cell, a figure title and tags. It also says that <code>labs()</code> typesets <code><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression()</a></code> labels, maps <code>geom_hline()</code>/<code>geom_vline()</code> to <code>mark_rule(y =)</code>/<code>mark_rule(x =)</code> and <code>geom_path()</code> to <code>mark_path()</code>, and notes that areas and ribbons leave a gap at a missing value. vellumverse now requires vellumplot 0.25.1.9000, for <code>vconcat(heights =)</code> and titles in unaligned compositions (D-37).</li>
-<li>“One scene, three outputs” is now “One scene, many outputs” (<code>articles/one-scene-many-outputs.html</code>; the old address redirects). It gains “Output 4: editable slides”: <code>render_plot(p, "x.pptx")</code>, <code><a href="https://r-vellum.github.io/vellum/reference/pptx_pages.html" class="external-link">vellum::pptx_pages()</a></code>, and <code><a href="https://r-vellum.github.io/vellum/reference/as_dml.html" class="external-link">vellum::as_dml()</a></code> with <code>officer::ph_with()</code>, linking vellum’s PowerPoint article. Get started, Coming from ggplot2 and Performance link to the new title (D-30).</li>
-<li>Get started states the current mapping rule: a column or an expression is mapped, a single value (literal or in a variable that is not a column) is a setting, <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code> forces a setting and <code>.env$x</code> a mapping (D-31).</li>
-<li>Coming from ggplot2 gains rows for labellers (<code>label_parsed</code>, <code>label_wrap_gen()</code>), <code>guide_axis()</code>, plotmath labels, <code>element_text(weight =)</code>, <code>theme(strip.clip =)</code>, and a gganimate and patchwork table (<code>transition_*()</code>, <code>animate()</code>, <code>anim_save()</code>, <code>hconcat()</code>, <code>vconcat()</code>, <code>inset(align_to =)</code>, <code>compose_annotation(tag_levels =)</code>), with notes on PowerPoint output and the ggplot2-style dropping of missing values. Table cells holding <code>|&gt;</code> no longer show a stray backslash (D-32).</li>
-<li>The README no longer shows a version-stamped attach banner, and the README and The vellum ecosystem list PPTX among vellum’s outputs (D-33).</li>
-<li>Performance gains “Interactive at scale” (vellumwidget’s raster mode, its WebGL2 tier and <code>max_marks</code>, linking the big-data article) and notes on SVG size and parallel GIF encoding; Design principles and The vellum ecosystem mention the DrawingML (PowerPoint) backend (D-34).</li>
+<ul><li>“One scene, three outputs” becomes “One scene, many outputs” and gains an editable-slides section (<code>render_plot(p, "x.pptx")</code>, <code><a href="https://r-vellum.github.io/vellum/reference/pptx_pages.html" class="external-link">vellum::pptx_pages()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/as_dml.html" class="external-link">vellum::as_dml()</a></code> with <code>officer::ph_with()</code>); the old address redirects.</li>
+<li>“Get started” states the current mapping rule: a column or an expression is mapped, a single value is a setting, <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code> forces a setting and <code>.env$x</code> a mapping.</li>
+<li>“Coming from ggplot2” gains a “Combining plots” section and a gganimate and patchwork table, including <code>plot_layout(heights =, widths =)</code> as <code>vconcat(heights =)</code> and <code>hconcat(widths =)</code>.</li>
+<li>“Coming from ggplot2” gains rows for labellers, <code>guide_axis()</code>, plotmath and <code><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression()</a></code> labels, <code>element_text(weight =)</code>, <code>theme(strip.clip =)</code>, <code>geom_hline()</code>/<code>geom_vline()</code>, <code>geom_path()</code> and PowerPoint output.</li>
+<li>“Coming from ggplot2” explains how lines, paths, steps, areas and ribbons handle missing values, and its tables no longer show a stray backslash before <code>|&gt;</code>.</li>
+<li>The README no longer shows a version-stamped attach banner, and the README and “The vellum ecosystem” list PPTX among vellum’s outputs.</li>
+<li>“Performance” gains an “Interactive at scale” section and notes on SVG size and parallel GIF encoding; “Design principles” and “The vellum ecosystem” mention the PowerPoint backend.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.27" id="vellumverse-0327">vellumverse 0.3.27<a class="anchor" aria-label="anchor" href="#vellumverse-0327"></a></h2>
-<ul><li>Requires vellum 0.18.0 and vellumplot 0.25.1. vellum adds editable PowerPoint output: <code>officer::ph_with()</code> for scenes and plots (via <code><a href="https://r-vellum.github.io/vellum/reference/as_dml.html" class="external-link">as_dml()</a></code>), and <code>render(x, "deck.pptx")</code> / <code><a href="https://r-vellum.github.io/vellum/reference/pptx_pages.html" class="external-link">pptx_pages()</a></code> without officer. It also fixes a crash where PDF output aborted R on a missing point size. vellumplot drops rows with a missing <code>size</code> with a warning, as ggplot2 does, and a continuous size legend no longer shows an “NA” key. vellumwidget (&gt;= 0.20.1) is unchanged.</li>
+<ul><li>Requires vellum 0.18.0, which adds editable PowerPoint output (<code><a href="https://r-vellum.github.io/vellum/reference/as_dml.html" class="external-link">as_dml()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/pptx_pages.html" class="external-link">pptx_pages()</a></code>, <code>render(x, "deck.pptx")</code>) and fixes a PDF crash on a missing point size.</li>
+<li>Requires vellumplot 0.25.1, which drops rows with a missing <code>size</code> with a warning, as ggplot2 does.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.26" id="vellumverse-0326">vellumverse 0.3.26<a class="anchor" aria-label="anchor" href="#vellumverse-0326"></a></h2>
-<ul><li>Requires vellumplot 0.25.0: text layout uses the theme’s font, face and weight everywhere it reserves space (legends, axis labels, strips, titles, tags, mark labels), facet strip text is clipped to its strip (new <code>theme(strip.clip =)</code> to turn that off), end tick labels get room when the plot margin can’t hold them, and <code>theme()</code> on an unthemed plot follows <code>options(vellumplot.brand)</code> at draw time. vellum (&gt;= 0.17.0) and vellumwidget (&gt;= 0.20.1) are unchanged.</li>
+<ul><li>Requires vellumplot 0.25.0: text layout uses the theme’s font, face and weight everywhere, facet strip text is clipped to its strip (<code>theme(strip.clip =)</code>), and <code>theme()</code> on an unthemed plot follows <code>options(vellumplot.brand)</code> at draw time.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.25" id="vellumverse-0325">vellumverse 0.3.25<a class="anchor" aria-label="anchor" href="#vellumverse-0325"></a></h2>
-<ul><li>Requires vellum 0.17.0 (numeric font weights) and vellumplot 0.24.0 (<code>theme_brand()</code>: plot themes from a brand.yml file, the format of Quarto’s <code>_brand.yml</code>). vellumwidget (&gt;= 0.20.1) is unchanged.</li>
+<ul><li>Requires vellum 0.17.0 (numeric font weights) and vellumplot 0.24.0 (<code>theme_brand()</code> builds themes from a brand.yml file).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.24" id="vellumverse-0324">vellumverse 0.3.24<a class="anchor" aria-label="anchor" href="#vellumverse-0324"></a></h2>
-<ul><li>Requires vellum 0.16.0 (math labels: <code><a href="https://r-vellum.github.io/vellum/reference/tex.html" class="external-link">tex()</a></code>, inline <code>$...$</code> in <code><a href="https://r-vellum.github.io/vellum/reference/md.html" class="external-link">md()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/plotmath.html" class="external-link">plotmath()</a></code>), vellumplot 0.23.0 and vellumwidget 0.20.1.</li>
+<ul><li>Requires vellum 0.16.0 (math labels with <code><a href="https://r-vellum.github.io/vellum/reference/tex.html" class="external-link">tex()</a></code>, inline <code>$...$</code> in <code><a href="https://r-vellum.github.io/vellum/reference/md.html" class="external-link">md()</a></code> and <code><a href="https://r-vellum.github.io/vellum/reference/plotmath.html" class="external-link">plotmath()</a></code>), vellumplot 0.23.0 and vellumwidget 0.20.1.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.23" id="vellumverse-0323">vellumverse 0.3.23<a class="anchor" aria-label="anchor" href="#vellumverse-0323"></a></h2>
-<ul><li>Bumped the pinned vellumwidget to (&gt;= 0.20.0): big raster widgets draw their zoomed-in marks, lines and polygons with WebGL2. vellumplot is pinned to (&gt;= 0.22.1); vellum (&gt;= 0.15.0) is unchanged.</li>
+<ul><li>Requires vellumwidget 0.20.0, which draws zoomed-in raster widgets with WebGL2, and vellumplot 0.22.1.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.22" id="vellumverse-0322">vellumverse 0.3.22<a class="anchor" aria-label="anchor" href="#vellumverse-0322"></a></h2>
-<ul><li>Bumped the pinned vellum to (&gt;= 0.15.0), vellumplot to (&gt;= 0.22.0) and vellumwidget to (&gt;= 0.19.1). vellumplot 0.22.0 has breaking changes: a length-1 variable passed to a mark argument is a constant, <code>inset()</code> honours <code>align_to</code> (default <code>"panel"</code>), and <code>theme_void()</code> has no plot margin.</li>
+<ul><li>Requires vellum 0.15.0, vellumplot 0.22.0 and vellumwidget 0.19.1.</li>
+<li>vellumplot 0.22.0 has breaking changes: a length-1 variable passed to a mark argument is a constant, <code>inset()</code> honours <code>align_to</code> (default <code>"panel"</code>), and <code>theme_void()</code> has no plot margin.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.21" id="vellumverse-0321">vellumverse 0.3.21<a class="anchor" aria-label="anchor" href="#vellumverse-0321"></a></h2>
-<ul><li>Bumped the pinned vellumplot to (&gt;= 0.21.1): point legend keys of plots with tiny points no longer shrink below a readable minimum (<code>theme(legend.key.point.min =)</code>).</li>
+<ul><li>Requires vellumplot 0.21.1, whose point legend keys keep a readable minimum size (<code>theme(legend.key.point.min =)</code>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.20" id="vellumverse-0320">vellumverse 0.3.20<a class="anchor" aria-label="anchor" href="#vellumverse-0320"></a></h2>
-<ul><li>Bumped the pinned vellumplot to (&gt;= 0.21.0); vellum (&gt;= 0.14.0) and vellumwidget (&gt;= 0.19.0) are unchanged.
-<ul><li>vellumplot 0.21.0: all 26 numeric point shapes draw as in ggplot2 (open, solid and bordered styles, R’s per-symbol sizes, composite glyphs for 7-14), legend keys take the layer’s point colour, size and shape and line keys its ink, <code>mark_crossbar(width =)</code> is in data units with a wider middle line, date axes judge each label pair by its own widths and keep short labels when sparse, and mapping <code>shape</code> to SVG paths warns.</li>
-</ul></li>
+<ul><li>Requires vellumplot 0.21.0: all 26 numeric point shapes draw as in ggplot2, legend keys take the layer’s point and line styling, and <code>mark_crossbar(width =)</code> is in data units.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.19" id="vellumverse-0319">vellumverse 0.3.19<a class="anchor" aria-label="anchor" href="#vellumverse-0319"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellumplot (&gt;= 0.20.0) and vellumwidget (&gt;= 0.19.0); vellum stays at (&gt;= 0.14.0).
-<ul><li>vellumplot 0.20.0: <code>mark_bar(width =)</code> and <code>mark_errorbar(width =)</code> are in data units (error bars default to 0.9 of the band, as in ggplot2), tiles and rasters keep their end cells, open and bordered numeric point shapes draw as in ggplot2, <code>drop =</code> on size and alpha scales, date breaks account for label angle, dodged rows and legend width and keep at least two labels, edge-bundle legend keys are lines, and flow-map tooltips name their destinations.</li>
-<li>vellumwidget 0.19.0: legends with two aesthetics ship up to 4x smaller payloads, and hollow marks draw as outlines in the fallback dots.</li>
-</ul></li>
+<ul><li>Requires vellumplot 0.20.0 (<code>mark_bar(width =)</code> and <code>mark_errorbar(width =)</code> in data units, ggplot2 point shapes, better date breaks) and vellumwidget 0.19.0 (smaller legend payloads, hollow fallback dots).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.18" id="vellumverse-0318">vellumverse 0.3.18<a class="anchor" aria-label="anchor" href="#vellumverse-0318"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.14.0), vellumplot (&gt;= 0.19.0) and vellumwidget (&gt;= 0.18.0).
-<ul><li>vellum 0.14.0: tweens match marks by data key with enter/exit fades, lines with different vertex counts morph, labels change per frame, animated SVGs are namespaced and share their gradients and clip paths (a five-bar colour bar animation drops from 2.9 MB to 0.9 MB), exact fps, faster GIF encoding, and bars, tiles and boxes on a reversed axis are drawn again.</li>
-<li>vellumplot 0.19.0: animation identity by data_id/group, frame variables in labs() and mark_text(), transition_reveal() along any variable, Date/POSIXct times, facets, start/end pauses and rewind, anim_frame(), .apng output; unused factor levels are dropped from legends, bars on a continuous x keep their end widths, date breaks fit their labels, nudges follow coord_flip(), and effect underlays keep their series.</li>
-<li>vellumwidget 0.18.0: play/pause and a scrubber for animations, render_options(autoplay, loop), per-row alpha in conditions, shaped fallback dots above max_marks, and keyboard focus kept on a raised mark.</li>
-</ul></li>
+<ul><li>Requires vellum 0.14.0, vellumplot 0.19.0 and vellumwidget 0.18.0, which together bring keyed tweens with enter and exit fades, <code>anim_frame()</code>, <code>.apng</code> output, and play, pause and scrubbing in the widget. vellumplot drops unused factor levels from legends.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.17" id="vellumverse-0317">vellumverse 0.3.17<a class="anchor" aria-label="anchor" href="#vellumverse-0317"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellumplot (&gt;= 0.18.1) and vellumwidget (&gt;= 0.17.0); vellum stays at (&gt;= 0.13.0).
-<ul><li>vellumplot 0.18.1: a per-row <code>if_false</code> colour reaches the widget as colours, condition tags no longer collide across composition cells, and a contour-style line with a constant colour per series draws as one path (about 100x fewer records on volcano contours).</li>
-<li>vellumwidget 0.17.0: selected marks draw above the rest of their layer, a per-row <code>if_false</code> colours non-members, a constant <code>if_false</code> on <code>alpha</code> dims them to that opacity, brush and lasso hit constant-size marks where they are drawn, selection rings follow zoom and stay inside their panel, raster payloads with lines and polygons are up to 60% smaller, and a zoomed y axis moves its title clear of longer labels.</li>
-</ul></li>
+<ul><li>Requires vellumplot 0.18.1 and vellumwidget 0.17.0: selected marks draw on top, per-row <code>if_false</code> colours reach the widget, and brush and lasso hit marks where they are drawn.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.16" id="vellumverse-0316">vellumverse 0.3.16<a class="anchor" aria-label="anchor" href="#vellumverse-0316"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.13.0), vellumplot (&gt;= 0.18.0) and vellumwidget (&gt;= 0.16.0).
-<ul><li>vellumplot 0.18.0: legend keys take the layer alpha (filled, point and line keys), faceted flow maps keep each panel’s own edges, flow-map branches are keyed for hover and selection, and two <code>condition()</code>s on one selection in different layers no longer collide.</li>
-<li>vellumwidget 0.16.0: the browser payload is about half its former size (compact coordinates, binary keys, more tooltip patterns), zoom is capped at 100x by default (<code>render_options(max_zoom =)</code>), <code>max_marks</code> defaults to 2e6, rotated text and axis labels keep their rotation under axis zoom, and labels drawn from images keep their size when zoomed.</li>
-<li>vellum 0.13.0: compact display-list coordinates, blend groups isolate in PDF output, and a blend inside a cached viewport renders correctly.</li>
-</ul></li>
+<ul><li>Requires vellum 0.13.0, vellumplot 0.18.0 and vellumwidget 0.16.0: legend keys take the layer alpha, widget payloads are smaller, and zoom is capped by <code>render_options(max_zoom =)</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.15" id="vellumverse-0315">vellumverse 0.3.15<a class="anchor" aria-label="anchor" href="#vellumverse-0315"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.12.0), vellumplot (&gt;= 0.17.1) and vellumwidget (&gt;= 0.15.0).
-<ul><li>Interactive builds are faster: a 200k-point widget builds in about 1 s (1.5 s before), a 1M-point one in about 4.5 s (8.4 s before), and faceted plots gain the most.</li>
-<li>The 200k-point widget payload is less than half its former size (6.1 MB to 2.7 MB): element keys ship once and repeated or numbered tooltips are compressed. Hover text is unchanged.</li>
-<li>Large clouds of filled circles render faster and closer to exact in PNG output.</li>
-</ul></li>
+<ul><li>Requires vellum 0.12.0, vellumplot 0.17.1 and vellumwidget 0.15.0, which build interactive plots faster with smaller payloads and render large clouds of filled circles faster in PNG.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.14" id="vellumverse-0314">vellumverse 0.3.14<a class="anchor" aria-label="anchor" href="#vellumverse-0314"></a></h2>
-<ul><li>Bumped the pinned versions to the latest patch releases: vellum (&gt;= 0.11.1) and vellumwidget (&gt;= 0.14.1). vellumplot stays at (&gt;= 0.17.0).
-<ul><li>vellum 0.11.1 fixes <code><a href="https://r-vellum.github.io/vellum/reference/scene_svg.html" class="external-link">scene_svg()</a></code> dropping blend modes, masks and layer effects inside panels, so a layer <code>blend</code>, <code>clip_layer()</code> or layer effect now shows in <code>plot_svg()</code> and the widget’s SVG mode.</li>
-<li>vellumwidget 0.14.1 lets filters, conditions and dimming reach marks the display list can’t draw, and composites blend-mode marks in the zoomed tiers.</li>
-</ul></li>
+<ul><li>Requires vellum 0.11.1, which fixes <code><a href="https://r-vellum.github.io/vellum/reference/scene_svg.html" class="external-link">scene_svg()</a></code> dropping blend modes, masks and layer effects inside panels, and vellumwidget 0.14.1.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.13" id="vellumverse-0313">vellumverse 0.3.13<a class="anchor" aria-label="anchor" href="#vellumverse-0313"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.11.0), vellumplot (&gt;= 0.17.0) and vellumwidget (&gt;= 0.14.0).
-<ul><li>vellum 0.11.0 adds display-list version 2 (gradients, path clips, opacity groups) and a flagged-marks layer, so the widget can draw more marks exactly when zoomed.</li>
-<li>vellumplot 0.17.0 follows ggplot2’s default area fill, recolours more defaults on dark themes, fixes faceted dodging, graph facets and jitterdodge, and lightens the default density fill. See its NEWS for the behaviour changes.</li>
-<li>vellumwidget 0.14.0 exports conditions, filters and dimming as shown, keeps furniture constant-size under axis zoom, and draws gradients, clips and flagged marks in the zoomed tiers.</li>
-</ul></li>
+<ul><li>Requires vellum 0.11.0, vellumplot 0.17.0 and vellumwidget 0.14.0: the widget draws gradients, clips and more marks exactly when zoomed, and vellumplot follows more ggplot2 defaults (see its NEWS).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.12" id="vellumverse-0312">vellumverse 0.3.12<a class="anchor" aria-label="anchor" href="#vellumverse-0312"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.10.1), vellumplot (&gt;= 0.16.0) and vellumwidget (&gt;= 0.13.1).
-<ul><li>vellum 0.10.1 errors clearly on a missing or non-finite text size instead of measuring it as a huge negative width on Linux (0 on macOS).</li>
-<li>vellumplot 0.16.0 adds <code>element_geom()</code>: themes set the default colours of unmapped marks, so <code>theme_cyberpunk()</code> no longer draws black points on its dark panel. Legends in aligned compositions follow their guide or theme position, and per-panel legends are collected when they would squeeze the panels. Several defaults now match ggplot2 or changed on purpose; see its NEWS under “Behaviour changes”: dodging splits each x between the groups present there, discrete alpha/size/linewidth group a layer, and default element keys name the panel, layer and row.</li>
-<li>vellumwidget 0.13.1 ships the new default keys as compactly as plain row numbers.</li>
-</ul></li>
+<ul><li>Requires vellum 0.10.1, vellumplot 0.16.0 and vellumwidget 0.13.1. vellumplot adds <code>element_geom()</code> so themes set the default colours of unmapped marks.</li>
+<li>vellumplot 0.16.0 changes defaults: dodging splits each x between the groups present there, discrete alpha, size and linewidth group a layer, and default element keys name the panel, layer and row.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.11" id="vellumverse-0311">vellumverse 0.3.11<a class="anchor" aria-label="anchor" href="#vellumverse-0311"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.10.0), vellumplot (&gt;= 0.15.1) and vellumwidget (&gt;= 0.13.0).
-<ul><li>vellum 0.10.0 can render a scene’s marks and furniture as separate layers (<code><a href="https://r-vellum.github.io/vellum/reference/scene_svg.html" class="external-link">scene_svg()</a></code>/<code><a href="https://r-vellum.github.io/vellum/reference/scene_png.html" class="external-link">scene_png()</a></code> <code>layer =</code>, including paint order) and export the marks as a display list (<code><a href="https://r-vellum.github.io/vellum/reference/scene_display_list.html" class="external-link">scene_display_list()</a></code>). Large scatter plots rasterise much faster.</li>
-<li>vellumplot 0.15.1 compiles big plots faster and no longer keys <code>annotate()</code> layers just because the plot declares a selection.</li>
-<li>vellumwidget 0.13.0 makes large raster plots fully interactive: axis zoom, the navigator and linked zoom work, zooming draws exact marks, and zoomed in far enough the marks become real SVG nodes. Selections, <code>condition()</code> and <code>filter_by()</code> show at every zoom level, and the payload is up to 5x smaller. A 200k-point widget builds in about 1.6 s instead of 7 s.</li>
-</ul></li>
+<ul><li>Requires vellum 0.10.0, vellumplot 0.15.1 and vellumwidget 0.13.0: large raster plots are fully interactive, with axis zoom, linked zoom and exact marks when zoomed in.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.10" id="vellumverse-0310">vellumverse 0.3.10<a class="anchor" aria-label="anchor" href="#vellumverse-0310"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.9.0), vellumplot (&gt;= 0.15.0) and vellumwidget (&gt;= 0.12.0).
-<ul><li>vellum 0.9.0 writes one SVG element per filled-and-outlined shape (about half the size for scatter plots) and adds a cached spatial index with <code><a href="https://r-vellum.github.io/vellum/reference/vl_brush.html" class="external-link">vl_brush()</a></code> and <code><a href="https://r-vellum.github.io/vellum/reference/vl_brush.html" class="external-link">vl_lasso()</a></code> for region queries; <code><a href="https://r-vellum.github.io/vellum/reference/vl_nearest.html" class="external-link">vl_nearest()</a></code> is much faster.</li>
-<li>vellumplot 0.15.0 gives <code>color</code> and <code>fill</code> separate scales and legends, as in ggplot2, and works alongside an attached ggplot2 again. It adds brush-driven linked zoom (<code>bind_scale()</code>, <code>select_interval(bind = "scales")</code>), legends beside each facet panel (<code>guide_legend(position = "panel")</code>) and <code>guide_bins()</code>, and groups layers by all their discrete aesthetics. Several defaults changed; see its NEWS under “Behaviour changes”.</li>
-<li>vellumwidget 0.12.0 supports one-element points and linked zoom, and fixes zoomed gridlines, brushed lines and the selection colour on dark plots.</li>
-</ul></li>
+<ul><li>Requires vellum 0.9.0 (<code><a href="https://r-vellum.github.io/vellum/reference/vl_brush.html" class="external-link">vl_brush()</a></code> and <code><a href="https://r-vellum.github.io/vellum/reference/vl_brush.html" class="external-link">vl_lasso()</a></code>), vellumplot 0.15.0 (separate <code>color</code> and <code>fill</code> scales, linked zoom, <code>guide_bins()</code>) and vellumwidget 0.12.0.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.9" id="vellumverse-039">vellumverse 0.3.9<a class="anchor" aria-label="anchor" href="#vellumverse-039"></a></h2>
-<ul><li>Bumped the vellumplot pin to the latest release, vellumplot (&gt;= 0.14.0). vellumplot 0.14.0 adds ggplot2’s remaining common scale constructors (manual shape/linetype/size/alpha, hue, grey, fermenter, log10/sqrt/reverse and more), new marks (<code>mark_rect()</code>, <code>mark_polygon()</code>, <code>mark_path()</code>, <code>mark_curve()</code>, <code>mark_spoke()</code>, <code>mark_density_2d()</code>, <code>mark_quantile()</code>), <code>guide_axis()</code>, and independent colour/size legends per facet panel via <code>resolve_scale()</code>. A <code>color</code> given with a <code>fill</code> now outlines filled marks, as in ggplot2; see its NEWS under “Behaviour changes”.</li>
+<ul><li>Requires vellumplot 0.14.0, which adds ggplot2’s remaining common scale constructors, new marks, <code>guide_axis()</code> and per-panel legends via <code>resolve_scale()</code> (see its NEWS for behaviour changes).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.8" id="vellumverse-038">vellumverse 0.3.8<a class="anchor" aria-label="anchor" href="#vellumverse-038"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.8.1), vellumplot (&gt;= 0.13.0) and vellumwidget (&gt;= 0.11.0).
-<ul><li>vellum 0.8.1 writes smaller SVG and gives SVG ids that are stable across renders and unique between plots on one page.</li>
-<li>vellumplot 0.13.0 closes many ggplot2 parity gaps: histogram binning, <code>mark_freqpoly()</code>, <code>mark_summary(fun.data)</code>, horizontal box plots and violins, facet labellers, <code>scale_*_discrete(breaks, labels, drop)</code>, <code>oob</code>, and legends inside the panel. Several defaults now match ggplot2; see its NEWS under “Behaviour changes”.</li>
-<li>vellumwidget 0.11.0 groups <code>as_widget()</code> settings into option helpers (<code>tooltip_options()</code>, <code>export_options()</code>, <code>navigator_options()</code>, <code>render_options()</code>), reports zoom per panel, and fixes linking after a group change.</li>
-</ul></li>
-<li>
-<code><a href="https://r-vellum.github.io/vellumverse/">library(vellumverse)</a></code> no longer reports a block of conflicts inside the family. vellumplot now re-exports vellum’s <code><a href="https://r-vellum.github.io/vellum/reference/md.html" class="external-link">md()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/vl_pattern.html" class="external-link">vl_pattern()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/sketch.html" class="external-link">sketch()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/gradients.html" class="external-link">linear_gradient()</a></code> and <code><a href="https://r-vellum.github.io/vellum/reference/gradients.html" class="external-link">radial_gradient()</a></code> rather than wrapping them, so those are identical and not reported at all. The two that genuinely differ, vellumplot’s <code><a href="https://r-vellum.github.io/vellum/reference/pdf_pages.html" class="external-link">pdf_pages()</a></code> and <code><a href="https://r-vellum.github.io/vellum/reference/render_all.html" class="external-link">render_all()</a></code>, are summarised on one line. Conflicts with packages outside the family are listed as before. <code><a href="../reference/vellumverse_conflicts.html">vellumverse_conflicts()</a></code> entries gain a <code>family</code> flag (VV-2).</li>
+<ul><li>
+<code><a href="https://r-vellum.github.io/vellumverse/">library(vellumverse)</a></code> no longer reports conflicts between family packages that re-export the same function, and summarises the genuine ones on one line. <code><a href="../reference/vellumverse_conflicts.html">vellumverse_conflicts()</a></code> entries gain a <code>family</code> flag.</li>
+<li>Requires vellum 0.8.1, vellumplot 0.13.0 and vellumwidget 0.11.0.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.7" id="vellumverse-037">vellumverse 0.3.7<a class="anchor" aria-label="anchor" href="#vellumverse-037"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.8.0), vellumplot (&gt;= 0.12.0) and vellumwidget (&gt;= 0.10.0).
-<ul><li>vellum 0.8.0 has one breaking change: a bare number now means <code>"npc"</code> in every constructor. <code><a href="https://r-vellum.github.io/vellum/reference/grob.html" class="external-link">lines_grob()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/grob.html" class="external-link">polygon_grob()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/grob.html" class="external-link">segments_grob()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/grob.html" class="external-link">path_grob()</a></code> and the curve and hexagon/sector size arguments used <code>"native"</code>. Pass <code>default_units = "native"</code> for the old behaviour. Inputs are now validated with clear errors.</li>
-<li>vellumplot 0.12.0 adds <code>select_interval()</code>, bivariate choropleths, tapered mapped linewidth, <code>spec_diagnose()</code> and <code>rel()</code>. It also fixes stacking, NA categories and facets, legend merging, and date breaks.</li>
-<li>vellumwidget 0.10.0 adds a data-value brush and re-ticks log, date and discrete axes under zoom.</li>
-</ul></li>
+<ul><li>Requires vellum 0.8.0, vellumplot 0.12.0 and vellumwidget 0.10.0. In vellum 0.8.0 a bare number means <code>"npc"</code> in every constructor; pass <code>default_units = "native"</code> for the old behaviour.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.6" id="vellumverse-036">vellumverse 0.3.6<a class="anchor" aria-label="anchor" href="#vellumverse-036"></a></h2>
-<ul><li>Bumped the pinned versions to the latest releases: vellum (&gt;= 0.7.2), vellumplot (&gt;= 0.11.1) and vellumwidget (&gt;= 0.9.1). Every geometry query and the widget now pick what is actually drawn (a polygon’s hole is no longer a hit, offset and capped lines are picked where they are drawn), and PNG, SVG and PDF agree on dashes and pattern strokes.</li>
+<ul><li>Requires vellum 0.7.2, vellumplot 0.11.1 and vellumwidget 0.9.1: geometry queries and the widget pick what is actually drawn, and PNG, SVG and PDF agree on dashes and pattern strokes.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.5" id="vellumverse-035">vellumverse 0.3.5<a class="anchor" aria-label="anchor" href="#vellumverse-035"></a></h2>
-<ul><li>Bumped the pinned vellumplot version to the latest release (&gt;= 0.11.0), which brings the <code>group</code> aesthetic, dodge/stack for every mark, and ggplot2 <code>color</code>/<code>fill</code> semantics on box plots, violins and ridgelines.</li>
+<ul><li>Requires vellumplot 0.11.0, which brings the <code>group</code> aesthetic, dodge and stack for every mark, and ggplot2 <code>color</code>/<code>fill</code> semantics on box plots, violins and ridgelines.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.4" id="vellumverse-034">vellumverse 0.3.4<a class="anchor" aria-label="anchor" href="#vellumverse-034"></a></h2>
-<ul><li><p>Bumped the pinned ecosystem versions to the latest releases: vellum (&gt;= 0.7.1), vellumplot (&gt;= 0.10.0), and vellumwidget (&gt;= 0.9.0).</p></li>
-<li><p><strong><code>options(vellumverse.quiet = TRUE)</code> no longer stops the core packages from being attached.</strong> The option returned from the attach hook before anything was loaded, so <code><a href="https://r-vellum.github.io/vellumverse/">library(vellumverse)</a></code> put only vellumverse itself on the search path. As in tidyverse, the option now only silences the startup banner and the conflict report; vellum, vellumplot and vellumwidget are attached either way.</p></li>
+<ul><li>
+<code>options(vellumverse.quiet = TRUE)</code> only silences the startup banner and conflict report; vellum, vellumplot and vellumwidget are attached either way.</li>
+<li>Requires vellum 0.7.1, vellumplot 0.10.0 and vellumwidget 0.9.0.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.3" id="vellumverse-033">vellumverse 0.3.3<a class="anchor" aria-label="anchor" href="#vellumverse-033"></a></h2>
-<ul><li>Bumped the pinned ecosystem versions to the latest releases: vellum (&gt;= 0.6.6), vellumplot (&gt;= 0.9.0), and vellumwidget (&gt;= 0.8.0).</li>
+<ul><li>Requires vellum 0.6.6, vellumplot 0.9.0 and vellumwidget 0.8.0.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.2" id="vellumverse-032">vellumverse 0.3.2<a class="anchor" aria-label="anchor" href="#vellumverse-032"></a></h2>
-<ul><li>Bumped the pinned ecosystem versions to the latest releases: vellumplot (&gt;= 0.8.0) and vellumwidget (&gt;= 0.7.0); vellum stays at (&gt;= 0.5.1).</li>
+<ul><li>Requires vellumplot 0.8.0 and vellumwidget 0.7.0.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.1" id="vellumverse-031">vellumverse 0.3.1<a class="anchor" aria-label="anchor" href="#vellumverse-031"></a></h2>
-<ul><li>Bumped the pinned ecosystem versions to the latest releases: vellum (&gt;= 0.5.0), vellumplot (&gt;= 0.6.0), and vellumwidget (&gt;= 0.6.0).</li>
+<ul><li>Requires vellum 0.5.0, vellumplot 0.6.0 and vellumwidget 0.6.0.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="vellumverse-030">vellumverse 0.3.0<a class="anchor" aria-label="anchor" href="#vellumverse-030"></a></h2>
-<ul><li>Bumped the pinned ecosystem versions to the latest releases: vellum (&gt;= 0.4.0), vellumplot (&gt;= 0.5.0), and vellumwidget (&gt;= 0.5.0).</li>
+<ul><li>Requires vellum 0.4.0, vellumplot 0.5.0 and vellumwidget 0.5.0.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.1" id="vellumverse-021">vellumverse 0.2.1<a class="anchor" aria-label="anchor" href="#vellumverse-021"></a></h2>
-<ul><li>Maintenance release. Declared the <code>stats</code> dependency (used when reporting ecosystem conflicts), dropped the unused <code>rlang</code> dependency to keep the meta-package dependency-light, and removed a dead <code>startup</code> argument from the <code><a href="../reference/vellumverse_conflicts.html">vellumverse_conflicts()</a></code> print method.</li>
+<ul><li>The <code>stats</code> dependency is declared, the unused <code>rlang</code> dependency is dropped, and the <code><a href="../reference/vellumverse_conflicts.html">vellumverse_conflicts()</a></code> print method loses its dead <code>startup</code> argument.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="vellumverse-020">vellumverse 0.2.0<a class="anchor" aria-label="anchor" href="#vellumverse-020"></a></h2>
-<ul><li>Adopted vellum’s renamed <code>vl_*</code> graphics primitives (grid collision fix).</li>
+<ul><li>Adopts vellum’s renamed <code>vl_*</code> graphics primitives.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="vellumverse-010">vellumverse 0.1.0<a class="anchor" aria-label="anchor" href="#vellumverse-010"></a></h2>
-<p>First release.</p>
 <ul><li>
-<code><a href="https://r-vellum.github.io/vellumverse/">library(vellumverse)</a></code> attaches the core of the vellum graphics ecosystem (vellum, vellumplot, and vellumwidget) in one step and reports which versions were loaded.</li>
+<code><a href="https://r-vellum.github.io/vellumverse/">library(vellumverse)</a></code> attaches vellum, vellumplot and vellumwidget in one step and reports which versions were loaded.</li>
 <li>
 <code><a href="../reference/vellumverse_packages.html">vellumverse_packages()</a></code> lists the bundled packages and <code><a href="../reference/vellumverse_conflicts.html">vellumverse_conflicts()</a></code> surfaces functions masked across the ecosystem.</li>
-<li>Set <code>options(vellumverse.quiet = TRUE)</code> to attach without the startup banner.</li>
+<li>
+<code>options(vellumverse.quiet = TRUE)</code> attaches without the startup banner.</li>
 </ul></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
