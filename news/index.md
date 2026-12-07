@@ -1,11 +1,11 @@
 # Changelog
 
-## vellumverse (development version)
+## vellumverse 0.4.0
 
 ### Minor improvements and fixes
 
-- vellumverse requires vellumplot 0.25.1.9000, for `vconcat(heights =)`
-  and figure titles in unaligned compositions.
+- vellumverse requires vellum 0.19.0, vellumplot 0.26.0 and vellumwidget
+  0.21.0. vellumplot 0.26.0 has breaking changes; see its NEWS.
 
 ### Documentation
 

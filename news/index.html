@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">vellumverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.27.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,13 +63,13 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="vellumverse-development-version">vellumverse (development version)<a class="anchor" aria-label="anchor" href="#vellumverse-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.4.0" id="vellumverse-040">vellumverse 0.4.0<a class="anchor" aria-label="anchor" href="#vellumverse-040"></a></h2>
 <div class="section level3">
-<h3 id="minor-improvements-and-fixes-development-version">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-development-version"></a></h3>
-<ul><li>vellumverse requires vellumplot 0.25.1.9000, for <code>vconcat(heights =)</code> and figure titles in unaligned compositions.</li>
+<h3 id="minor-improvements-and-fixes-0-4-0">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-0-4-0"></a></h3>
+<ul><li>vellumverse requires vellum 0.19.0, vellumplot 0.26.0 and vellumwidget 0.21.0. vellumplot 0.26.0 has breaking changes; see its NEWS.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-0-4-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-4-0"></a></h3>
 <ul><li>“One scene, three outputs” becomes “One scene, many outputs” and gains an editable-slides section (<code>render_plot(p, "x.pptx")</code>, <code><a href="https://r-vellum.github.io/vellum/reference/pptx_pages.html" class="external-link">vellum::pptx_pages()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/as_dml.html" class="external-link">vellum::as_dml()</a></code> with <code>officer::ph_with()</code>); the old address redirects.</li>
 <li>“Get started” states the current mapping rule: a column or an expression is mapped, a single value is a setting, <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code> forces a setting and <code>.env$x</code> a mapping.</li>
 <li>“Coming from ggplot2” gains a “Combining plots” section and a gganimate and patchwork table, including <code>plot_layout(heights =, widths =)</code> as <code>vconcat(heights =)</code> and <code>hconcat(widths =)</code>.</li>
