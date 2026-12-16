@@ -1,6 +1,7 @@
 ^vellumverse\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
+^\.git$
 ^\.github$
 ^_pkgdown\.yml$
 ^pkgdown$
