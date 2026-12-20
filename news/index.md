@@ -1,6 +1,11 @@
 # Changelog
 
-## vellumverse (development version)
+## vellumverse 0.5.0
+
+- vellumverse requires vellum 0.21.0, vellumplot 0.29.0 and vellumwidget
+  0.22.0, the releases of this round. See their NEWS for the changes,
+  including vellumplot’s breaking changes towards ggplot2’s defaults
+  ([\#14](https://github.com/r-vellum/vellumverse/issues/14)).
 
 ## vellumverse 0.4.0
 

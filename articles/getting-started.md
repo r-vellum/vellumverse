@@ -24,9 +24,9 @@ on your search path:
 ``` r
 
 library(vellumverse)
-#> ── Attaching packages ──────────────────────────────── vellumverse 0.4.0.9000
+#> ── Attaching packages ───────────────────────────────────── vellumverse 0.5.0
 #> ──
-#> ✔ vellum 0.21.0.9000 ✔ vellumplot 0.29.0
+#> ✔ vellum 0.21.0.9000 ✔ vellumplot 0.29.0.9000
 #> ✔ vellumwidget 0.22.0.9000
 #> ℹ Within the family, vellumplot::pdf_pages(), vellumplot::render_all() mask vellum's versions (by design).
 ```
