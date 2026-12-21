@@ -129,8 +129,17 @@ render_all(plots, paths)
 basename(paths)
 ```
 
-Give `paths` a single existing directory and each plot is written there under a
-generated name.
+With a **named** list, `paths` can instead be a single existing directory, and each
+plot is written there as `<name>.png`:
+
+```{r}
+names(plots) <- tolower(levels(peng$species))
+by_name <- file.path(out, "by-name")
+dir.create(by_name, showWarnings = FALSE)
+
+render_all(plots, by_name)
+list.files(by_name)
+```
 
 ## An animation
 
