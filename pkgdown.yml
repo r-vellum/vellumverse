@@ -10,7 +10,8 @@ articles:
   articles/grid-critique: grid-critique.html
   articles/one-scene-many-outputs: one-scene-many-outputs.html
   articles/performance: performance.html
-last_built: 2026-12-20T07:47Z
+  articles/saving-and-sharing: saving-and-sharing.html
+last_built: 2026-12-21T15:59Z
 urls:
   reference: https://r-vellum.github.io/vellumverse/reference
   article: https://r-vellum.github.io/vellumverse/articles
