@@ -87,6 +87,7 @@ articles:
   navbar: Using the ecosystem
   contents:
   - articles/one-scene-many-outputs
+  - articles/saving-and-sharing
   - articles/performance
   - articles/extending-the-ecosystem
 - title: Background
