@@ -113,9 +113,10 @@ pdf_pages(by_island, file.path(out, "by-island.pdf"))
 renders a list of plots to a list of paths. On Linux it spreads them
 across CPU cores; on macOS it renders them in turn unless you give
 `workers`, since forked workers can crash in the system font library
-there. Each path’s extension picks its format, so one call can write
-PNGs and PDFs together. The files are the same, byte for byte, as
-rendering the plots one at a time.
+there; on Windows it renders them one after another. Each path’s
+extension picks its format, so one call can write PNGs and PDFs
+together. The files are the same, byte for byte, as rendering the plots
+one at a time.
 
 ``` r
 
