@@ -1,5 +1,7 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# vellumverse (development version)
+
 # vellumverse 0.6.0
 
 - vellumverse requires vellum 0.22.0, vellumplot 0.30.0 and vellumwidget 0.22.1 (#17).
