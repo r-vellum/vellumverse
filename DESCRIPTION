@@ -19,11 +19,11 @@ Depends:
     R (>= 4.2)
 Imports:
     cli,
-    vellumwidget (>= 0.22.0),
-    vellumplot (>= 0.29.0),
+    vellumwidget (>= 0.22.1),
+    vellumplot (>= 0.30.0),
     stats,
     utils,
-    vellum (>= 0.21.0)
+    vellum (>= 0.22.0)
 Suggests:
     testthat (>= 3.0.0),
     withr
