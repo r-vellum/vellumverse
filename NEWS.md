@@ -1,6 +1,12 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
-# vellumverse (development version)
+# vellumverse 0.6.0
+
+- vellumverse requires vellum 0.22.0, vellumplot 0.30.0 and vellumwidget 0.22.1 (#17).
+
+## Documentation
+
+- A "Saving and sharing" article shows how to write a plot to files, slides, reports, animations and a stand-alone widget (#15, #16).
 
 # vellumverse 0.5.0
 
