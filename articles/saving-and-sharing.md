@@ -110,10 +110,12 @@ pdf_pages(by_island, file.path(out, "by-island.pdf"))
 ## Many files at once
 
 [`render_all()`](https://r-vellum.github.io/vellum/reference/render_all.html)
-renders a list of plots to a list of paths, across CPU cores. Each
-path’s extension picks its format, so one call can write PNGs and PDFs
-together. The files are the same, byte for byte, as rendering the plots
-one at a time.
+renders a list of plots to a list of paths. On Linux it spreads them
+across CPU cores; on macOS it renders them in turn unless you give
+`workers`, since forked workers can crash in the system font library
+there. Each path’s extension picks its format, so one call can write
+PNGs and PDFs together. The files are the same, byte for byte, as
+rendering the plots one at a time.
 
 ``` r
 
@@ -212,18 +214,18 @@ files <- list.files(out)
 files <- files[!dir.exists(file.path(out, files))]
 data.frame(file = files, kB = round(file.size(file.path(out, files)) / 1024, 1))
 #>                  file    kB
-#> 1          adelie.png  27.8
+#> 1          adelie.png  27.9
 #> 2       by-island.pdf  24.4
 #> 3       chinstrap.png  19.6
 #> 4          gentoo.png  24.8
 #> 5  penguins-deck.pptx  14.5
-#> 6       penguins.html 353.4
+#> 6       penguins.html 353.6
 #> 7        penguins.pdf  20.3
-#> 8        penguins.png 165.4
+#> 8        penguins.png 165.5
 #> 9       penguins.pptx  11.9
-#> 10       penguins.svg  36.8
-#> 11         report.pdf  23.6
-#> 12    years-still.png  14.5
-#> 13          years.gif 348.4
-#> 14          years.svg 187.6
+#> 10       penguins.svg  37.1
+#> 11         report.pdf  23.5
+#> 12    years-still.png  14.4
+#> 13          years.gif 348.0
+#> 14          years.svg 194.1
 ```
