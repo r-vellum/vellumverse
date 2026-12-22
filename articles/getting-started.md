@@ -24,7 +24,7 @@ on your search path:
 ``` r
 
 library(vellumverse)
-#> ── Attaching packages ───────────────────────────────────── vellumverse 0.6.0
+#> ── Attaching packages ──────────────────────────────── vellumverse 0.6.0.9000
 #> ──
 #> ✔ vellum 0.22.0.9000 ✔ vellumplot 0.30.0
 #> ✔ vellumwidget 0.22.1.9000

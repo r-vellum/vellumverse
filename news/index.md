@@ -1,5 +1,7 @@
 # Changelog
 
+## vellumverse (development version)
+
 ## vellumverse 0.6.0
 
 - vellumverse requires vellum 0.22.0, vellumplot 0.30.0 and vellumwidget
