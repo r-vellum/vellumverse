@@ -217,16 +217,16 @@ data.frame(file = files, kB = round(file.size(file.path(out, files)) / 1024, 1))
 #>                  file    kB
 #> 1          adelie.png  27.8
 #> 2       by-island.pdf  24.3
-#> 3       chinstrap.png  19.6
-#> 4          gentoo.png  24.8
-#> 5  penguins-deck.pptx  14.5
+#> 3       chinstrap.png  19.7
+#> 4          gentoo.png  25.4
+#> 5  penguins-deck.pptx  14.4
 #> 6       penguins.html 353.5
 #> 7        penguins.pdf  20.2
-#> 8        penguins.png 165.5
-#> 9       penguins.pptx  11.9
+#> 8        penguins.png 175.1
+#> 9       penguins.pptx  11.8
 #> 10       penguins.svg  37.0
 #> 11         report.pdf  23.5
 #> 12    years-still.png  14.4
-#> 13          years.gif 348.0
-#> 14          years.svg 192.5
+#> 13          years.gif 361.3
+#> 14          years.svg 192.9
 ```
