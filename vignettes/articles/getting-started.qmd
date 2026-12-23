@@ -26,14 +26,19 @@ way they are; here we use them.
 
 ## Install and attach
 
-The ecosystem compiles a Rust crate (inside `vellum`), so you need a Rust
-toolchain (`cargo`/`rustc`) on your machine alongside R. With that in place:
+[r-universe](https://schochastics.r-universe.dev/vellumverse) builds the latest version on
+GitHub. On Windows and macOS this installs a binary, so no Rust toolchain is
+needed:
 
 ```{r}
 #| eval: false
-# install.packages("pak")
-pak::pak("r-vellum/vellumverse")
+install.packages("vellumverse", repos = c("https://schochastics.r-universe.dev", getOption("repos")))
 ```
+
+On Linux the same call builds from source, unless you point `repos` at
+r-universe's [Ubuntu binaries](https://docs.r-universe.dev/install/binaries.html).
+Building from source (also `pak::pak("r-vellum/vellumverse")`) needs a Rust
+toolchain (`cargo`, and `rustc` >= 1.92) for the crate inside `vellum`.
 
 `vellumverse` is a meta-package. Attaching it attaches the three packages
 that do the real work, so a single call puts the whole grammar on your
