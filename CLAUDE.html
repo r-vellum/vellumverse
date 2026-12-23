@@ -95,6 +95,7 @@
 <li>Once CI passes, <code>gh release create vX.Y.Z --title "vellumverse X.Y.Z"</code> with the NEWS section as notes.</li>
 <li>Set <code>Version: X.Y.Z.9000</code>, add <code># vellumverse (development version)</code> below the NEWS preamble and commit as <code>fledge: Bump to development version X.Y.Z.9000</code>.</li>
 <li>Before merging a PR in any vellum package that raises its floor on another one to a new version (this release, or a development version), wait until r-universe has built that version: <code>curl -s https://schochastics.r-universe.dev/api/packages/&lt;pkg&gt; | jq -r .Version</code> must print it (or a later one). r-universe rebuilds <code>main</code> an hour or two after a push, and until then a universe install of the downstream package cannot satisfy the raised floor.</li>
+<li>After a release of any vellum package, run <code>Rscript tools/check-sibling-pins.R</code> here. It compares every floor one vellum package sets on another (<code>vellum (&gt;= 0.23.0)</code> and so on, on <code>main</code> of all four repos) with the latest <code>vX.Y.Z</code> tag of that package, and lists the floors that are behind. Raise a listed floor in a PR when the dependent package needs the newer release; step 5 applies.</li>
 </ol></div>
 </div>
 </div>

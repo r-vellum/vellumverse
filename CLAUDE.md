@@ -59,3 +59,10 @@ titles from the GitHub API).
     must print it (or a later one). r-universe rebuilds `main` an hour
     or two after a push, and until then a universe install of the
     downstream package cannot satisfy the raised floor.
+6.  After a release of any vellum package, run
+    `Rscript tools/check-sibling-pins.R` here. It compares every floor
+    one vellum package sets on another (`vellum (>= 0.23.0)` and so on,
+    on `main` of all four repos) with the latest `vX.Y.Z` tag of that
+    package, and lists the floors that are behind. Raise a listed floor
+    in a PR when the dependent package needs the newer release; step 5
+    applies.
