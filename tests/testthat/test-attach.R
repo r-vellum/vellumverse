@@ -44,7 +44,7 @@ test_that("without vellumverse.quiet the banner names the packages", {
     vellumverse_conflicts = function() {
       structure(list(), class = "vellumverse_conflicts")
     },
-    vellumverse_conflict_message = function(x) NULL,
+    vellumverse_conflict_message = function(x, ...) NULL,
     # expect_message() widens cli's console to integer.max, which a rule
     # cannot render; the banner's own layout is tested above.
     vellumverse_attach_message = function(to_load) "Attaching packages"
@@ -108,4 +108,81 @@ test_that("vellumverse_conflicts() flags family-only conflicts", {
       all(conflict$pkgs %in% vellumverse_packages())
     )
   }
+})
+
+.many_masks <- function(n) {
+  lapply(seq_len(n), function(i) {
+    list(
+      name = sprintf("scale_thing_%02d", i),
+      pkgs = c("vellumplot", "ggplot2"),
+      family = FALSE
+    )
+  })
+}
+
+test_that("the startup report counts a package masked wholesale on one line", {
+  local_reproducible_output(width = 80)
+  x <- do.call(
+    .fake_conflicts,
+    c(
+      .many_masks(7),
+      list(
+        list(name = "spread", pkgs = c("vellumplot", "tidyr"), family = FALSE),
+        list(
+          name = "pdf_pages",
+          pkgs = c("vellumplot", "vellum"),
+          family = TRUE
+        )
+      )
+    )
+  )
+  msg <- vellumverse_conflict_message(x, collapse = TRUE)
+  expect_snapshot(cli::cat_line(msg))
+  expect_length(msg, 4L)
+})
+
+test_that("a package masking five functions or fewer keeps a line each", {
+  x <- do.call(.fake_conflicts, .many_masks(5))
+  msg <- cli::ansi_strip(vellumverse_conflict_message(x, collapse = TRUE))
+  expect_length(msg, 6L)
+  expect_false(any(grepl("masks 5 functions", msg, fixed = TRUE)))
+})
+
+test_that("a conflict keeps the packages that were not collapsed", {
+  x <- do.call(
+    .fake_conflicts,
+    c(
+      .many_masks(6),
+      list(list(
+        name = "filter",
+        pkgs = c("vellumplot", "ggplot2", "stats"),
+        family = FALSE
+      ))
+    )
+  )
+  msg <- cli::ansi_strip(vellumverse_conflict_message(x, collapse = TRUE))
+  expect_match(
+    msg[[2]],
+    "vellumplot masks 7 functions from ggplot2",
+    fixed = TRUE
+  )
+  expect_true(any(grepl("vellumplot::filter masks stats$", msg)))
+})
+
+test_that("printing vellumverse_conflicts() lists every masked function", {
+  local_reproducible_output(width = 80)
+  x <- do.call(.fake_conflicts, .many_masks(7))
+  out <- cli::ansi_strip(capture.output(print(x)))
+  expect_length(out, 8L)
+  expect_false(any(grepl("functions from", out, fixed = TRUE)))
+})
+
+test_that("the banner rules stay two columns short of an 80-column console", {
+  local_reproducible_output(width = 80)
+  header <- vellumverse_attach_message("vellum")[[1]]
+  expect_equal(cli::ansi_nchar(header), 78L)
+  x <- .fake_conflicts(
+    list(name = "spread", pkgs = c("vellumplot", "tidyr"), family = FALSE)
+  )
+  expect_equal(cli::ansi_nchar(vellumverse_conflict_message(x)[[1]]), 78L)
 })

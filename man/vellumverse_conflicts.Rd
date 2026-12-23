@@ -24,6 +24,12 @@ Overlaps \emph{within} the ecosystem (a vellumplot function masking a vellum
 function of the same name that does something different, such as
 \code{pdf_pages()}) are by design: they are summarised on a single line rather
 than listed as conflicts. Identical re-exports are not reported at all.
+
+The report printed by \code{library(vellumverse)} counts a package that masks
+more than five functions of another package on one line (for example
+"vellumplot masks 160 functions from ggplot2"), so the conflicts that are
+easy to miss stay visible. Printing \code{vellumverse_conflicts()} lists every
+function.
 }
 \examples{
 vellumverse_conflicts()

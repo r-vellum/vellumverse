@@ -5,7 +5,8 @@ vellumverse_attach_message <- function(to_load) {
 
   header <- cli::rule(
     left = cli::style_bold("Attaching packages"),
-    right = paste0("vellumverse ", package_version_string("vellumverse"))
+    right = paste0("vellumverse ", package_version_string("vellumverse")),
+    width = banner_width()
   )
 
   versions <- vapply(
@@ -37,12 +38,19 @@ package_version_string <- function(pkg) {
   }
 }
 
+# A line exactly as wide as the console wraps in some consoles (RStudio, and
+# terminals that move to the next line after the last column), leaving a stray
+# fragment of the rule on its own line, so the banner stays two columns short.
+banner_width <- function() {
+  max(20L, cli::console_width() - 2L)
+}
+
 # Pack the pre-formatted, ANSI-styled cells into a small grid that fits the
 # current console width (falling back to a single column when narrow).
 to_columns <- function(cells) {
   n <- length(cells)
   cell_width <- max(cli::ansi_nchar(cells)) + 2L
-  width <- cli::console_width()
+  width <- banner_width()
   ncol <- max(1L, min(n, width %/% cell_width))
   nrow <- ceiling(n / ncol)
 

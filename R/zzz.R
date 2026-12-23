@@ -12,7 +12,7 @@
   }
 
   x <- vellumverse_conflicts()
-  msg <- vellumverse_conflict_message(x)
+  msg <- vellumverse_conflict_message(x, collapse = TRUE)
   if (!is.null(msg)) {
     packageStartupMessage(paste(msg, collapse = "\n"))
   }
