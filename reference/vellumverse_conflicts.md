@@ -27,9 +27,17 @@ function of the same name that does something different, such as
 rather than listed as conflicts. Identical re-exports are not reported
 at all.
 
+The report printed by
+[`library(vellumverse)`](https://r-vellum.github.io/vellumverse/) counts
+a package that masks more than five functions of another package on one
+line (for example "vellumplot masks 150 functions from ggplot2"), so the
+conflicts that are easy to miss stay visible. Printing
+`vellumverse_conflicts()` lists every function.
+
 ## Examples
 
 ``` r
 vellumverse_conflicts()
-#> ℹ Within the family, vellumplot::pdf_pages(), vellumplot::render_all() mask vellum's versions (by design).
+#> ℹ Within the family, vellumplot::pdf_pages(), vellumplot::render_all() mask
+#>   vellum's versions (by design).
 ```

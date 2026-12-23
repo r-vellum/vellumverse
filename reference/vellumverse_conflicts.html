@@ -98,12 +98,18 @@ packages belongs to the vellum ecosystem. Has a print method.</p>
 function of the same name that does something different, such as
 <code>pdf_pages()</code>) are by design: they are summarised on a single line rather
 than listed as conflicts. Identical re-exports are not reported at all.</p>
+<p>The report printed by <code><a href="https://r-vellum.github.io/vellumverse/">library(vellumverse)</a></code> counts a package that masks
+more than five functions of another package on one line (for example
+"vellumplot masks 150 functions from ggplot2"), so the conflicts that are
+easy to miss stay visible. Printing <code>vellumverse_conflicts()</code> lists every
+function.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">vellumverse_conflicts</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Within the family, <span style="color: #0000BB;">vellumplot</span>::pdf_pages(), <span style="color: #0000BB;">vellumplot</span>::render_all() mask <span style="color: #0000BB;">vellum</span>'s versions (by design).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Within the family, <span style="color: #0000BB;">vellumplot</span>::pdf_pages(), <span style="color: #0000BB;">vellumplot</span>::render_all() mask</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB;">vellum</span>'s versions (by design).</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

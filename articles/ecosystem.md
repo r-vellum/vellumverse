@@ -7,11 +7,11 @@ Its job is to install and attach the three packages that make up the
 ``` r
 
 library(vellumverse)
-#> ── Attaching packages ──────────────────────────────── vellumverse 0.7.0.9000
-#> ──
+#> ── Attaching packages ────────────────────────────── vellumverse 0.7.0.9000 ──
 #> ✔ vellum 0.23.0.9000 ✔ vellumplot 0.31.0.9000
 #> ✔ vellumwidget 0.22.1.9000
-#> ℹ Within the family, vellumplot::pdf_pages(), vellumplot::render_all() mask vellum's versions (by design).
+#> ℹ Within the family, vellumplot::pdf_pages(), vellumplot::render_all() mask
+#>   vellum's versions (by design).
 ```
 
 puts all of them on your search path at once. Each one owns a distinct
