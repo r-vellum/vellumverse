@@ -39,8 +39,23 @@ principles](https://r-vellum.github.io/vellumverse/articles/design-principles.ht
 
 ## Installation
 
-The ecosystem compiles a Rust crate (in `vellum`), so you need a Rust
-toolchain (`cargo`/`rustc`) alongside R. Then:
+[r-universe](https://schochastics.r-universe.dev/vellumverse) builds the
+latest version on GitHub. On Windows and macOS this installs a binary,
+so no Rust toolchain is needed:
+
+``` r
+install.packages("vellumverse", repos = c("https://schochastics.r-universe.dev", getOption("repos")))
+```
+
+On Linux the same call builds from source (see below), unless you point
+`repos` at r-universe’s [Ubuntu
+binaries](https://docs.r-universe.dev/install/binaries.html).
+
+### Building from source
+
+The ecosystem compiles a Rust crate (in `vellum`), so building from
+source needs a Rust toolchain (`cargo`, and `rustc` \>= 1.92) alongside
+R. Then:
 
 ``` r
 # install.packages("pak")
