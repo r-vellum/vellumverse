@@ -9,7 +9,7 @@ Its job is to install and attach the three packages that make up the
 library(vellumverse)
 #> ── Attaching packages ───────────────────────────────────── vellumverse 0.7.0
 #> ──
-#> ✔ vellum 0.23.0.9000 ✔ vellumplot 0.31.0
+#> ✔ vellum 0.23.0.9000 ✔ vellumplot 0.31.0.9000
 #> ✔ vellumwidget 0.22.1.9000
 #> ℹ Within the family, vellumplot::pdf_pages(), vellumplot::render_all() mask vellum's versions (by design).
 ```
