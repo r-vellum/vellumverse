@@ -13,3 +13,4 @@
 ^vignettes/\.quarto$
 ^vignettes/\.gitignore$
 ^[.]?air[.]toml$
+^tools$
