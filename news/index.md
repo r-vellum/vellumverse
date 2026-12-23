@@ -1,6 +1,20 @@
 # Changelog
 
-## vellumverse (development version)
+## vellumverse 0.7.0
+
+### Dependencies
+
+- vellumverse requires vellum 0.23.0 and vellumplot 0.31.0
+  ([\#20](https://github.com/r-vellum/vellumverse/issues/20)), which
+  compile plots faster and bring vellumplot’s guide and scale changes
+  (see its NEWS).
+
+### Documentation
+
+- The “Saving and sharing” article says that
+  [`render_all()`](https://r-vellum.github.io/vellum/reference/render_all.html)
+  renders plots in turn on Windows
+  ([\#18](https://github.com/r-vellum/vellumverse/issues/18)).
 
 ## vellumverse 0.6.0
 
