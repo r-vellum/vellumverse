@@ -142,18 +142,26 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>The ecosystem compiles a Rust crate (in <code>vellum</code>), so you need a Rust toolchain (<code>cargo</code>/<code>rustc</code>) alongside R. Then:</p>
+<p><a href="https://schochastics.r-universe.dev/vellumverse" class="external-link">r-universe</a> builds the latest version on GitHub. On Windows and macOS this installs a binary, so no Rust toolchain is needed:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"vellumverse"</span>, repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://schochastics.r-universe.dev"</span>, <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"repos"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>On Linux the same call builds from source (see below), unless you point <code>repos</code> at r-universe’s <a href="https://docs.r-universe.dev/install/binaries.html" class="external-link">Ubuntu binaries</a>.</p>
+<div class="section level3">
+<h3 id="building-from-source">Building from source<a class="anchor" aria-label="anchor" href="#building-from-source"></a>
+</h3>
+<p>The ecosystem compiles a Rust crate (in <code>vellum</code>), so building from source needs a Rust toolchain (<code>cargo</code>, and <code>rustc</code> &gt;= 1.92) alongside R. Then:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"r-vellum/vellumverse"</span><span class="op">)</span></span></code></pre></div>
+</div>
 </div>
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
 </h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-vellum.github.io/vellumverse/">vellumverse</a></span><span class="op">)</span></span></code></pre></div>
 <p>That single call attaches all three core packages and prints a short banner listing each one with its installed version (a development version is shown in red). From there you can go from a data frame to an interactive plot in one pipeline:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-vellum.github.io/vellumverse/">vellumverse</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>wt <span class="op">=</span> <span class="va">mtcars</span><span class="op">$</span><span class="va">wt</span>, mpg <span class="op">=</span> <span class="va">mtcars</span><span class="op">$</span><span class="va">mpg</span>, model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">)</span><span class="op">)</span></span>
@@ -168,7 +176,7 @@
 <div class="section level2">
 <h2 id="helpers">Helpers<a class="anchor" aria-label="anchor" href="#helpers"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/vellumverse_packages.html">vellumverse_packages</a></span><span class="op">(</span><span class="op">)</span>    <span class="co"># the packages vellumverse bundles</span></span>
 <span><span class="fu"><a href="reference/vellumverse_conflicts.html">vellumverse_conflicts</a></span><span class="op">(</span><span class="op">)</span>   <span class="co"># functions masked across the ecosystem</span></span></code></pre></div>
 <p>To load the packages without the startup banner, set <code>options(vellumverse.quiet = TRUE)</code> before attaching.</p>
