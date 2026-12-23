@@ -1,6 +1,15 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
-# vellumverse (development version)
+# vellumverse 0.7.0
+
+## Dependencies
+
+- vellumverse requires vellum 0.23.0 and vellumplot 0.31.0 (#20), which compile plots faster and bring vellumplot's guide and scale changes (see its NEWS).
+
+## Documentation
+
+- The "Saving and sharing" article says that `render_all()` renders plots in turn on Windows (#18).
+
 
 # vellumverse 0.6.0
 
