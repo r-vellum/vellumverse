@@ -27,7 +27,7 @@ than listed as conflicts. Identical re-exports are not reported at all.
 
 The report printed by \code{library(vellumverse)} counts a package that masks
 more than five functions of another package on one line (for example
-"vellumplot masks 160 functions from ggplot2"), so the conflicts that are
+"vellumplot masks 150 functions from ggplot2"), so the conflicts that are
 easy to miss stay visible. Printing \code{vellumverse_conflicts()} lists every
 function.
 }

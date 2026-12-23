@@ -13,7 +13,7 @@
 #'
 #' The report printed by `library(vellumverse)` counts a package that masks
 #' more than five functions of another package on one line (for example
-#' "vellumplot masks 160 functions from ggplot2"), so the conflicts that are
+#' "vellumplot masks 150 functions from ggplot2"), so the conflicts that are
 #' easy to miss stay visible. Printing `vellumverse_conflicts()` lists every
 #' function.
 #'
@@ -159,7 +159,7 @@ conflict_lines <- function(x) {
   )
 }
 
-# One line summarising the overlaps inside the ecosystem (e.g. vellumplot's
+# A note summarising the overlaps inside the ecosystem (e.g. vellumplot's
 # pdf_pages() masking vellum's), which are by design and not worth a line each.
 family_conflict_line <- function(x) {
   if (length(x) == 0) {
@@ -173,7 +173,7 @@ family_conflict_line <- function(x) {
     vapply(x, function(conflict) conflict$name, character(1)),
     "()"
   )
-  paste0(
+  line <- paste0(
     cli::col_cyan(cli::symbol$info),
     " ",
     "Within the family, ",
@@ -186,6 +186,8 @@ family_conflict_line <- function(x) {
     if (length(x) == 1) "" else "s",
     " (by design)."
   )
+  # Wrapped, indented under the text after the symbol, to fit the banner.
+  cli::ansi_strwrap(line, width = banner_width(), exdent = 2)
 }
 
 confirm_conflict <- function(name, conflicts) {

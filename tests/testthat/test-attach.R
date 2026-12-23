@@ -64,6 +64,7 @@ test_that("without vellumverse.quiet the banner names the packages", {
 }
 
 test_that("conflicts inside the family are summarised on one line", {
+  local_reproducible_output(width = 200)
   x <- .fake_conflicts(
     list(name = "pdf_pages", pkgs = c("vellumplot", "vellum"), family = TRUE),
     list(name = "render_all", pkgs = c("vellumplot", "vellum"), family = TRUE)
@@ -81,6 +82,7 @@ test_that("conflicts inside the family are summarised on one line", {
 })
 
 test_that("a single family overlap reads in the singular", {
+  local_reproducible_output(width = 200)
   x <- .fake_conflicts(
     list(name = "pdf_pages", pkgs = c("vellumplot", "vellum"), family = TRUE)
   )
@@ -89,6 +91,7 @@ test_that("a single family overlap reads in the singular", {
 })
 
 test_that("conflicts with other packages are still listed one per line", {
+  local_reproducible_output(width = 200)
   x <- .fake_conflicts(
     list(name = "filter", pkgs = c("vellumplot", "stats"), family = FALSE),
     list(name = "pdf_pages", pkgs = c("vellumplot", "vellum"), family = TRUE)
@@ -138,7 +141,7 @@ test_that("the startup report counts a package masked wholesale on one line", {
   )
   msg <- vellumverse_conflict_message(x, collapse = TRUE)
   expect_snapshot(cli::cat_line(msg))
-  expect_length(msg, 4L)
+  expect_length(grep("masks", cli::ansi_strip(msg), value = TRUE), 3L)
 })
 
 test_that("a package masking five functions or fewer keeps a line each", {
@@ -185,4 +188,16 @@ test_that("the banner rules stay two columns short of an 80-column console", {
     list(name = "spread", pkgs = c("vellumplot", "tidyr"), family = FALSE)
   )
   expect_equal(cli::ansi_nchar(vellumverse_conflict_message(x)[[1]]), 78L)
+})
+
+test_that("the family note wraps to fit an 80-column console", {
+  local_reproducible_output(width = 80)
+  x <- .fake_conflicts(
+    list(name = "pdf_pages", pkgs = c("vellumplot", "vellum"), family = TRUE),
+    list(name = "render_all", pkgs = c("vellumplot", "vellum"), family = TRUE)
+  )
+  msg <- vellumverse_conflict_message(x)
+  expect_gt(length(msg), 1L)
+  expect_true(all(cli::ansi_nchar(msg) <= 78L))
+  expect_match(cli::ansi_strip(msg[[2]]), "^  ")
 })
