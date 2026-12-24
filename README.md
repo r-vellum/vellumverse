@@ -23,7 +23,7 @@ is the annotation revealed on the page.
 
 The three share one seam, and it is what makes them worth using
 together. `vellum` measures text and solves layout without a device, so
-a compiled scene can report where every element landed: `scene_model()`
+a compiled scene can report where every element landed: `vl_scene_model()`
 gives one row per drawn element with its data key and resolved
 device-pixel box. `vellumplot` compiles a plot spec into such a scene,
 and `vellumwidget` hosts that same scene in a browser, reading the table

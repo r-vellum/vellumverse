@@ -77,27 +77,27 @@ Keynote or LibreOffice.
 render_plot(p, file.path(out, "penguins.pptx"))
 ```
 
-For a deck, `vellum::pptx_pages()` writes one slide per plot:
+For a deck, `vellum::vl_pptx_pages()` writes one slide per plot:
 
 ```{r}
 p2 <- vplot(peng, width = 6, height = 4) |>
   mark_bar(x = island, fill = species) |>
   labs(title = "Where each species was sampled")
 
-vellum::pptx_pages(list(p, p2), file.path(out, "penguins-deck.pptx"))
+vellum::vl_pptx_pages(list(p, p2), file.path(out, "penguins-deck.pptx"))
 ```
 
 To place a plot on a slide of an existing deck, or one built from your house
-template, wrap it in `vellum::as_dml()` and hand it to `officer::ph_with()`; see
+template, wrap it in `vellum::vl_as_dml()` and hand it to `officer::ph_with()`; see
 [One scene, many outputs](one-scene-many-outputs.html#output-4-editable-slides).
 
 ## A multi-page PDF
 
-`pdf_pages()` writes a list of plots into one PDF, one plot per page. Each page
+`vl_pdf_pages()` writes a list of plots into one PDF, one plot per page. Each page
 keeps its own plot's size.
 
 ```{r}
-pdf_pages(list(p, p2), file.path(out, "report.pdf"))
+vl_pdf_pages(list(p, p2), file.path(out, "report.pdf"))
 ```
 
 Given a single *faceted* plot instead, it writes one page per facet, each with its
@@ -108,12 +108,12 @@ by_island <- vplot(peng, width = 6, height = 4) |>
   mark_point(x = flipper_len, y = body_mass, color = species) |>
   facet_wrap(~island)
 
-pdf_pages(by_island, file.path(out, "by-island.pdf"))
+vl_pdf_pages(by_island, file.path(out, "by-island.pdf"))
 ```
 
 ## Many files at once
 
-`render_all()` renders a list of plots to a list of paths. On Linux it spreads
+`vl_render_all()` renders a list of plots to a list of paths. On Linux it spreads
 them across CPU cores; on macOS it renders them in turn unless you give `workers`,
 since forked workers can crash in the system font library there; on Windows it
 renders them one after another. Each path's
@@ -128,7 +128,7 @@ plots <- lapply(levels(peng$species), function(s) {
 })
 paths <- file.path(out, paste0(tolower(levels(peng$species)), ".png"))
 
-render_all(plots, paths)
+vl_render_all(plots, paths)
 basename(paths)
 ```
 
@@ -140,7 +140,7 @@ names(plots) <- tolower(levels(peng$species))
 by_name <- file.path(out, "by-name")
 dir.create(by_name, showWarnings = FALSE)
 
-render_all(plots, by_name)
+vl_render_all(plots, by_name)
 list.files(by_name)
 ```
 
@@ -197,9 +197,9 @@ HTML file, and the two must travel together.
 | Paste a figure into a document, chat or slide as a picture | PNG, `render_plot(p, "x.png", dpi = 300)` |
 | A figure for a web page | SVG, `render_plot(p, "x.svg")`, or print it in Quarto |
 | A figure for a journal | PDF, `render_plot(p, "x.pdf")` |
-| A slide someone else will edit | `render_plot(p, "x.pptx")`, `vellum::pptx_pages()` or `vellum::as_dml()` |
-| A report of many plots | `pdf_pages()` |
-| One file per plot, fast | `render_all()` |
+| A slide someone else will edit | `render_plot(p, "x.pptx")`, `vellum::vl_pptx_pages()` or `vellum::vl_as_dml()` |
+| A report of many plots | `vl_pdf_pages()` |
+| One file per plot, fast | `vl_render_all()` |
 | Movement | `anim_save()` to `.gif`, `.png` or `.svg` |
 | Something readers can explore | `as_widget()` and `htmlwidgets::saveWidget()` |
 

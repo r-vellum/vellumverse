@@ -53,18 +53,18 @@ therefore one scene passing down the stack.
 render it. Because it measures text and solves layout in process rather than
 asking a device, one solved scene draws to raster, to vector, or (through its
 DrawingML backend) to a PowerPoint slide of editable shapes with the same
-geometry — and, once solved, it can tell you that geometry: `scene_model()`
+geometry — and, once solved, it can tell you that geometry: `vl_scene_model()`
 returns a row per drawn element with its data key and device-pixel box, and
-`hit_test()` says which node is under a point. That read-back is what the layer
+`vl_hit_test()` says which node is under a point. That read-back is what the layer
 above the grammar is built on.
 
 ```{r vellum}
 vl_scene(width = 4, height = 2.4, bg = "white") |>
-  draw(rect_grob(
+  vl_draw(vl_rect_grob(
     width = 0.9, height = 0.8,
-    gp = vl_gpar(fill = linear_gradient(c("#6b4f2c", "#c9a86a")), col = NA)
+    gp = vl_gpar(fill = vl_linear_gradient(c("#6b4f2c", "#c9a86a")), col = NA)
   )) |>
-  draw(text_grob(
+  vl_draw(vl_text_grob(
     "vellum", x = 0.5, y = 0.5,
     gp = vl_gpar(fontsize = 44, col = "white", fontface = "bold")
   ))
@@ -120,7 +120,7 @@ on one contract.
 `vellumverse` is the front door; each package documents itself in full:
 
 - [vellum](https://r-vellum.github.io/vellum/): grobs, units, viewports,
-  the paint model, `datashade()`, grid interop, and [editable PowerPoint
+  the paint model, `vl_datashade()`, grid interop, and [editable PowerPoint
   output](https://r-vellum.github.io/vellum/articles/powerpoint.html).
 - [vellumplot](https://r-vellum.github.io/vellumplot/): the full mark, scale,
   facet, coord, and theme reference.

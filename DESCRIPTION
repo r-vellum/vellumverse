@@ -23,7 +23,7 @@ Imports:
     vellumplot (>= 0.31.0),
     stats,
     utils,
-    vellum (>= 0.23.0)
+    vellum (>= 0.23.0.9001)
 Suggests:
     testthat (>= 3.0.0),
     withr
