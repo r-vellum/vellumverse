@@ -9,8 +9,10 @@ vellumverse_conflicts()
 \value{
 An S3 object of class \code{"vellumverse_conflicts"}, a named list with
 one entry per conflicted function: its \code{name}, the \code{pkgs} that export it
-(in search-path order), and \code{family}, \code{TRUE} when every one of those
-packages belongs to the vellum ecosystem. Has a print method.
+(in search-path order), \code{family}, \code{TRUE} when every one of those
+packages belongs to the vellum ecosystem, and \code{deprecated}, the package
+among \code{pkgs} whose function is a deprecated vellum alias (empty when
+none is). Has a print method.
 }
 \description{
 \code{vellumverse_conflicts()} lists every function exported by a core
@@ -23,10 +25,14 @@ when \code{vellumverse} is attached.
 Overlaps \emph{within} the ecosystem (a vellumplot function masking a vellum
 function of the same name that does something different) are by design:
 they are summarised on a single line rather than listed as conflicts.
-Identical re-exports are not reported at all, and neither are vellum's
-deprecated aliases (\code{describe()}, \code{render()}, ...; see
-\link[vellum:vellum-deprecated]{vellum-deprecated}): they stay exported for one release so old
-code keeps working, but new code calls their \code{vl_} replacements.
+Identical re-exports are not reported at all. vellum's deprecated aliases
+(\code{describe()}, \code{render()}, \code{spread()}, ...; see
+\link[vellum:vellum-deprecated]{vellum-deprecated}) stay exported for one
+release so old code keeps working: a clash between one and another
+ecosystem package is not reported, but one with a package outside the
+ecosystem is, with the alias marked \code{(deprecated)} (for example
+\verb{vellum::spread (deprecated) masks tidyr}), since it still decides which
+function a call reaches until vellum removes it.
 
 The report printed by \code{library(vellumverse)} counts a package that masks
 more than five functions of another package on one line (for example
