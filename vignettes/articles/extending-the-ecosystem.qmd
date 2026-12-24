@@ -34,22 +34,22 @@ There are two ways to package a piece of drawing for reuse, and both are
 ordinary R functions: nothing to register, nothing to teach the renderer.
 
 The first is a **grob factory**: a function that returns a single grob.
-`datashade()` is exactly this: it returns one `raster_grob`, and a function
+`vl_datashade()` is exactly this: it returns one `raster_grob`, and a function
 that returns a grob is a first-class primitive that drops straight into
-`draw()`, inherits graphical parameters from its viewport, and renders to
+`vl_draw()`, inherits graphical parameters from its viewport, and renders to
 every backend.
 
 The second, for drawing that is more than one primitive, is a **scene
 helper**: a function that takes a scene, draws into it, and returns the scene.
-Because `draw()` takes one grob at a time, this is how you compose several
+Because `vl_draw()` takes one grob at a time, this is how you compose several
 primitives into a reusable unit that still chains in a pipe:
 
 ```{r composite}
 # a labelled marker: a filled circle with text centred on it
 marker <- function(scene, x, y, label, fill = "#6b4f2c") {
   scene |>
-    draw(circle_grob(x = x, y = y, r = 0.06, gp = vl_gpar(fill = fill, col = NA))) |>
-    draw(text_grob(label, x = x, y = y,
+    vl_draw(vl_circle_grob(x = x, y = y, r = 0.06, gp = vl_gpar(fill = fill, col = NA))) |>
+    vl_draw(vl_text_grob(label, x = x, y = y,
                    gp = vl_gpar(col = "white", fontface = "bold", fontsize = 12)))
 }
 
@@ -59,8 +59,8 @@ vl_scene(4, 2, bg = "white") |>
   marker(0.75, 0.5, "C")
 ```
 
-Scene-in, scene-out means your helper composes with `draw()`, `push()`, and
-`pop()` like any built-in verb.
+Scene-in, scene-out means your helper composes with `vl_draw()`, `vl_push()`, and
+`vl_pop()` like any built-in verb.
 
 ## 2. Custom themes: restyle without new machinery
 
@@ -101,7 +101,7 @@ to understand if you build tools on top. Interactivity is not a feature of
   `hover_group`, `hover_color`, and `selected_color`.
 - Those are compiled onto the `vellum` grobs as their `key` (identity) and
   `meta` (the rest).
-- `vellumwidget` reads them back out of the compiled scene (via `scene_model()`)
+- `vellumwidget` reads them back out of the compiled scene (via `vl_scene_model()`)
   and wires up the widget.
 
 The practical consequence: **you can make a bespoke `vellum` scene
@@ -112,8 +112,8 @@ interactive without touching `vellumwidget` at all**, just by attaching `key` an
 #| eval: false
 # a hand-built scene whose points are hoverable and selectable
 s <- vl_scene(4, 3, bg = "white") |>
-  push(vl_viewport(xscale = c(0, 10), yscale = c(0, 10))) |>
-  draw(points_grob(
+  vl_push(vl_viewport(xscale = c(0, 10), yscale = c(0, 10))) |>
+  vl_draw(vl_points_grob(
     x = vl_unit(c(2, 5, 8), "native"),
     y = vl_unit(c(3, 7, 4), "native"),
     gp = vl_gpar(fill = "#6b4f2c"),
@@ -133,7 +133,7 @@ to know about the other.
 
 The deepest seam is `as_vellum_scene()`, the S7 generic that every consumer
 calls to turn *something* into a renderable scene. `vellumplot` registers a method
-for its plot spec; that is how `render()` and `as_widget()` accept a `vellumplot`
+for its plot spec; that is how `vl_render()` and `as_widget()` accept a `vellumplot`
 plot at all. If you have your own object (a model, a spatial structure, a
 domain-specific plot type), you can register a method that compiles it into a
 `vellum` scene, and from that moment it renders and becomes interactive
@@ -149,18 +149,18 @@ my_plot <- function(data) structure(list(data = data), class = "my_plot")
 # teach the ecosystem how to compile it into a vellum scene
 method(as_vellum_scene, new_S3_class("my_plot")) <- function(x, ...) {
   vl_scene(4, 3, bg = "white") |>
-    push(vl_viewport(xscale = range(x$data$x), yscale = range(x$data$y))) |>
-    draw(points_grob(vl_unit(x$data$x, "native"), vl_unit(x$data$y, "native"),
+    vl_push(vl_viewport(xscale = range(x$data$x), yscale = range(x$data$y))) |>
+    vl_draw(vl_points_grob(vl_unit(x$data$x, "native"), vl_unit(x$data$y, "native"),
                      gp = vl_gpar(fill = "#6b4f2c")))
 }
 
 p <- my_plot(data.frame(x = 1:10, y = (1:10)^2))
 
-render(p, "custom.png")   # works: render() compiles via as_vellum_scene()
+vl_render(p, "custom.png")   # works: vl_render() compiles via as_vellum_scene()
 as_widget(p)              # works: vellumwidget compiles via the same seam
 ```
 
-Registering that one method is what makes `render()`, `render_plot()`, and
+Registering that one method is what makes `vl_render()`, `render_plot()`, and
 `as_widget()` all accept your object; they never see `my_plot`, only the
 scene it compiles to.
 
