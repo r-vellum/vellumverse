@@ -16,7 +16,7 @@ concrete, laid-out tree of drawing primitives) through a single generic,
 Everything downstream consumes that scene:
 
 - `vellum`’s
-  [`render()`](https://r-vellum.github.io/vellum/reference/vl_scene.html)
+  [`render()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
   writes the scene to a file, choosing raster, vector or PowerPoint from
   the extension.
 - `vellumwidget`’s `as_widget()` turns the same scene into an HTML
@@ -127,7 +127,7 @@ group you can ungroup, recolour or move. No other package is needed.
 render_plot(p, "fuel.pptx")
 ```
 
-[`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/pptx_pages.html)
+[`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 writes several plots (or scenes) as the slides of one deck, also without
 officer:
 
@@ -139,7 +139,7 @@ vellum::pptx_pages(list(p, p2), "fuel-deck.pptx")
 
 To place a plot on a slide of a deck you build with
 [officer](https://davidgohel.github.io/officer/), wrap it in
-[`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/as_dml.html)
+[`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 and hand it to `officer::ph_with()`. The plot is laid out again at the
 size of the placeholder, so its text keeps its point size and nothing is
 stretched:
@@ -175,7 +175,7 @@ one compiled scene:
   a spec and let the calling context (a Quarto chunk, a Shiny app, a
   batch job writing PDFs) decide how to realise it.
 - **Bare `vellum` scenes get the same treatment.** `as_widget()` and
-  [`render()`](https://r-vellum.github.io/vellum/reference/vl_scene.html)
+  [`render()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
   accept a hand-built `vellum` scene too, so a bespoke visual made with
   grobs travels the same roads as a grammar plot.
 

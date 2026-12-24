@@ -66,7 +66,7 @@ render_plot(p, file.path(out, "penguins.pptx"))
 ```
 
 For a deck,
-[`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/pptx_pages.html)
+[`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 writes one slide per plot:
 
 ``` r
@@ -76,17 +76,19 @@ p2 <- vplot(peng, width = 6, height = 4) |>
   labs(title = "Where each species was sampled")
 
 vellum::pptx_pages(list(p, p2), file.path(out, "penguins-deck.pptx"))
+#> Warning: `pptx_pages()` was deprecated in vellum 0.24.0.
+#> ℹ Please use `vl_pptx_pages()` instead.
 ```
 
 To place a plot on a slide of an existing deck, or one built from your
 house template, wrap it in
-[`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/as_dml.html)
+[`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 and hand it to `officer::ph_with()`; see [One scene, many
 outputs](https://r-vellum.github.io/vellumverse/articles/one-scene-many-outputs.html#output-4-editable-slides).
 
 ## A multi-page PDF
 
-[`pdf_pages()`](https://r-vellum.github.io/vellum/reference/pdf_pages.html)
+[`pdf_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 writes a list of plots into one PDF, one plot per page. Each page keeps
 its own plot’s size.
 
@@ -109,7 +111,7 @@ pdf_pages(by_island, file.path(out, "by-island.pdf"))
 
 ## Many files at once
 
-[`render_all()`](https://r-vellum.github.io/vellum/reference/render_all.html)
+[`render_all()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 renders a list of plots to a list of paths. On Linux it spreads them
 across CPU cores; on macOS it renders them in turn unless you give
 `workers`, since forked workers can crash in the system font library
@@ -201,9 +203,9 @@ next to the HTML file, and the two must travel together.
 | Paste a figure into a document, chat or slide as a picture | PNG, `render_plot(p, "x.png", dpi = 300)` |
 | A figure for a web page | SVG, `render_plot(p, "x.svg")`, or print it in Quarto |
 | A figure for a journal | PDF, `render_plot(p, "x.pdf")` |
-| A slide someone else will edit | `render_plot(p, "x.pptx")`, [`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/pptx_pages.html) or [`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/as_dml.html) |
-| A report of many plots | [`pdf_pages()`](https://r-vellum.github.io/vellum/reference/pdf_pages.html) |
-| One file per plot, fast | [`render_all()`](https://r-vellum.github.io/vellum/reference/render_all.html) |
+| A slide someone else will edit | `render_plot(p, "x.pptx")`, [`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html) or [`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html) |
+| A report of many plots | [`pdf_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html) |
+| One file per plot, fast | [`render_all()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html) |
 | Movement | `anim_save()` to `.gif`, `.png` or `.svg` |
 | Something readers can explore | `as_widget()` and [`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html) |
 

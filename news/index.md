@@ -14,7 +14,7 @@
 ### Documentation
 
 - The “Saving and sharing” article says that
-  [`render_all()`](https://r-vellum.github.io/vellum/reference/render_all.html)
+  [`render_all()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
   renders plots in turn on Windows
   ([\#18](https://github.com/r-vellum/vellumverse/issues/18)).
 
@@ -48,8 +48,8 @@
 
 - “One scene, three outputs” becomes “One scene, many outputs” and gains
   an editable-slides section (`render_plot(p, "x.pptx")`,
-  [`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/pptx_pages.html),
-  [`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/as_dml.html)
+  [`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
+  [`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
   with `officer::ph_with()`); the old address redirects.
 - “Get started” states the current mapping rule: a column or an
   expression is mapped, a single value is a setting,
@@ -75,8 +75,8 @@
 ## vellumverse 0.3.27
 
 - Requires vellum 0.18.0, which adds editable PowerPoint output
-  ([`as_dml()`](https://r-vellum.github.io/vellum/reference/as_dml.html),
-  [`pptx_pages()`](https://r-vellum.github.io/vellum/reference/pptx_pages.html),
+  ([`as_dml()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
+  [`pptx_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
   `render(x, "deck.pptx")`) and fixes a PDF crash on a missing point
   size.
 - Requires vellumplot 0.25.1, which drops rows with a missing `size`
@@ -97,10 +97,11 @@
 ## vellumverse 0.3.24
 
 - Requires vellum 0.16.0 (math labels with
-  [`tex()`](https://r-vellum.github.io/vellum/reference/tex.html),
+  [`tex()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
   inline `$...$` in
-  [`md()`](https://r-vellum.github.io/vellum/reference/md.html) and
-  [`plotmath()`](https://r-vellum.github.io/vellum/reference/plotmath.html)),
+  [`md()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+  and
+  [`plotmath()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)),
   vellumplot 0.23.0 and vellumwidget 0.20.1.
 
 ## vellumverse 0.3.23
@@ -161,7 +162,7 @@
 ## vellumverse 0.3.14
 
 - Requires vellum 0.11.1, which fixes
-  [`scene_svg()`](https://r-vellum.github.io/vellum/reference/scene_svg.html)
+  [`scene_svg()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
   dropping blend modes, masks and layer effects inside panels, and
   vellumwidget 0.14.1.
 

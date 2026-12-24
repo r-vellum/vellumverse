@@ -89,15 +89,24 @@ when <code>vellumverse</code> is attached.</p>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An S3 object of class <code>"vellumverse_conflicts"</code>, a named list with
 one entry per conflicted function: its <code>name</code>, the <code>pkgs</code> that export it
-(in search-path order), and <code>family</code>, <code>TRUE</code> when every one of those
-packages belongs to the vellum ecosystem. Has a print method.</p>
+(in search-path order), <code>family</code>, <code>TRUE</code> when every one of those
+packages belongs to the vellum ecosystem, and <code>deprecated</code>, the package
+among <code>pkgs</code> whose function is a deprecated vellum alias (empty when
+none is). Has a print method.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Overlaps <em>within</em> the ecosystem (a vellumplot function masking a vellum
-function of the same name that does something different, such as
-<code>pdf_pages()</code>) are by design: they are summarised on a single line rather
-than listed as conflicts. Identical re-exports are not reported at all.</p>
+function of the same name that does something different) are by design:
+they are summarised on a single line rather than listed as conflicts.
+Identical re-exports are not reported at all. vellum's deprecated aliases
+(<code>describe()</code>, <code>render()</code>, <code>spread()</code>, ...; see
+<a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">vellum-deprecated</a>) stay exported for one
+release so old code keeps working: a clash between one and another
+ecosystem package is not reported, but one with a package outside the
+ecosystem is, with the alias marked <code>(deprecated)</code> (for example
+<code>vellum::spread (deprecated) masks tidyr</code>), since it still decides which
+function a call reaches until vellum removes it.</p>
 <p>The report printed by <code><a href="https://r-vellum.github.io/vellumverse/">library(vellumverse)</a></code> counts a package that masks
 more than five functions of another package on one line (for example
 "vellumplot masks 150 functions from ggplot2"), so the conflicts that are
@@ -108,8 +117,7 @@ function.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">vellumverse_conflicts</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Within the family, <span style="color: #0000BB;">vellumplot</span>::pdf_pages(), <span style="color: #0000BB;">vellumplot</span>::render_all() mask</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB;">vellum</span>'s versions (by design).</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> No conflicts.</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

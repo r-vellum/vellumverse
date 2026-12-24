@@ -8,7 +8,7 @@ Moving the scene graph, layout, and rendering into a compiled engine
 helps, but it is an ordinary constant-factor improvement, not the reason
 to choose this stack — `grid` on a modern machine is not slow for a
 normal plot either. The change in *kind* comes from
-[`datashade()`](https://r-vellum.github.io/vellum/reference/datashade.html):
+[`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html):
 when the data has more points than the output has pixels, it aggregates
 into an image before anything is drawn, so cost stops tracking the row
 count altogether.
@@ -31,12 +31,12 @@ That handles moderately large plots well. But no amount of engine speed
 helps if the plot asks the renderer to draw two million individual
 circles into an SVG: the file alone would be enormous, and most of those
 marks would land on the same pixel. That is the problem
-[`datashade()`](https://r-vellum.github.io/vellum/reference/datashade.html)
+[`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 solves.
 
 ## datashade: aggregate, then draw
 
-[`datashade()`](https://r-vellum.github.io/vellum/reference/datashade.html)
+[`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 bins points into a grid the size of the output image, counts how many
 land in each cell, and colours the cells by density. It returns a single
 raster, one image, instead of millions of marks. The binning is a
@@ -74,7 +74,7 @@ structure.
 ### The backend-level way
 
 The same aggregation is available in `vellum` as
-[`datashade()`](https://r-vellum.github.io/vellum/reference/datashade.html),
+[`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
 which returns a `raster_grob` you place in a scene yourself. Use this
 when you are building a bespoke visual rather than a grammar plot:
 
@@ -89,12 +89,18 @@ vl_scene(6, 4.5, bg = "white") |>
   push(vl_viewport(xscale = range(x), yscale = range(y))) |>
   draw(datashade(x, y, width = 450, height = 300,
                  colors = c("#fde0dd", "#7a0177")))
+#> Warning: `draw()` was deprecated in vellum 0.24.0.
+#> ℹ Please use `vl_draw()` instead.
+#> Warning: `push()` was deprecated in vellum 0.24.0.
+#> ℹ Please use `vl_push()` instead.
+#> Warning: `datashade()` was deprecated in vellum 0.24.0.
+#> ℹ Please use `vl_datashade()` instead.
 ```
 
 ![](performance_files/figure-html/datashade-vellum-1.png)
 
 Because
-[`datashade()`](https://r-vellum.github.io/vellum/reference/datashade.html)
+[`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 bins over `xlim × ylim` (defaulting to the data range), you draw it
 inside a viewport whose `xscale`/`yscale` match those limits so the
 image lines up with axes you add around it.
@@ -127,7 +133,7 @@ vplot(df) |>
 The rule of thumb is the pixel count. If your scatter has more points
 than the plot has pixels, tens of thousands and up, overplotting means
 most marks are invisible anyway, and
-[`datashade()`](https://r-vellum.github.io/vellum/reference/datashade.html)
+[`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 shows the density they were hiding while rendering in constant time.
 Below that, a plain `mark_point()` is fine and keeps every point
 individually addressable (which matters for interactivity; a datashaded
@@ -216,7 +222,7 @@ viewport can cache its rendered content with
 - The engine (scene graph, layout, render) runs in compiled code, so the
   R-side cost of a plot is building the spec. Useful, but a constant
   factor.
-- [`datashade()`](https://r-vellum.github.io/vellum/reference/datashade.html)
+- [`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
   / `mark_datashade()` render arbitrarily many points in time
   proportional to the image size, by aggregating to a density raster
   before drawing.

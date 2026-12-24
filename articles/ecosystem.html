@@ -116,9 +116,7 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-vellum.github.io/vellumverse/">vellumverse</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; ── Attaching packages ────────────────────────────── vellumverse 0.7.0.9000 ──</span></span>
 <span><span class="co">#&gt; ✔ vellum 0.23.0.9000 ✔ vellumplot 0.31.0.9000</span></span>
-<span><span class="co">#&gt; ✔ vellumwidget 0.22.1.9000</span></span>
-<span><span class="co">#&gt; ℹ Within the family, vellumplot::pdf_pages(), vellumplot::render_all() mask</span></span>
-<span><span class="co">#&gt;   vellum's versions (by design).</span></span></code></pre></div>
+<span><span class="co">#&gt; ✔ vellumwidget 0.22.1.9000</span></span></code></pre></div>
 </div>
 <p>puts all of them on your search path at once. Each one owns a distinct layer of the stack, and the design intent is that you rarely think about the boundaries between them.</p>
 <section class="level2"><h2 id="three-layers-one-scene">Three layers, one scene<a class="anchor" aria-label="anchor" href="#three-layers-one-scene"></a>
@@ -161,18 +159,26 @@
 <p>The important word is <strong>compiles</strong>. A <code>vellumplot</code> plot is not drawn as you build it; it is an inspectable specification that is turned into a <code>vellum</code> scene only when it is printed, rendered, or handed to <code>vellumwidget</code>. Everything below is therefore one scene passing down the stack.</p>
 </section><section class="level2"><h2 id="vellum-the-parchment">vellum: the parchment<a class="anchor" aria-label="anchor" href="#vellum-the-parchment"></a>
 </h2>
-<p><code>vellum</code> is the foundation. You describe a scene with a small declarative API and render it. Because it measures text and solves layout in process rather than asking a device, one solved scene draws to raster, to vector, or (through its DrawingML backend) to a PowerPoint slide of editable shapes with the same geometry — and, once solved, it can tell you that geometry: <code><a href="https://r-vellum.github.io/vellum/reference/scene_model.html" class="external-link">scene_model()</a></code> returns a row per drawn element with its data key and device-pixel box, and <code><a href="https://r-vellum.github.io/vellum/reference/hit_test.html" class="external-link">hit_test()</a></code> says which node is under a point. That read-back is what the layer above the grammar is built on.</p>
+<p><code>vellum</code> is the foundation. You describe a scene with a small declarative API and render it. Because it measures text and solves layout in process rather than asking a device, one solved scene draws to raster, to vector, or (through its DrawingML backend) to a PowerPoint slide of editable shapes with the same geometry — and, once solved, it can tell you that geometry: <code><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">scene_model()</a></code> returns a row per drawn element with its data key and device-pixel box, and <code><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">hit_test()</a></code> says which node is under a point. That read-back is what the layer above the grammar is built on.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vl_scene.html" class="external-link">vl_scene</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">4</span>, height <span class="op">=</span> <span class="fl">2.4</span>, bg <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vl_scene.html" class="external-link">draw</a></span><span class="op">(</span><span class="fu"><a href="https://r-vellum.github.io/vellum/reference/grob.html" class="external-link">rect_grob</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">draw</a></span><span class="op">(</span><span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">rect_grob</a></span><span class="op">(</span></span>
 <span>    width <span class="op">=</span> <span class="fl">0.9</span>, height <span class="op">=</span> <span class="fl">0.8</span>,</span>
-<span>    gp <span class="op">=</span> <span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vl_gpar.html" class="external-link">vl_gpar</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="fu"><a href="https://r-vellum.github.io/vellum/reference/gradients.html" class="external-link">linear_gradient</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#6b4f2c"</span>, <span class="st">"#c9a86a"</span><span class="op">)</span><span class="op">)</span>, col <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+<span>    gp <span class="op">=</span> <span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vl_gpar.html" class="external-link">vl_gpar</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">linear_gradient</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#6b4f2c"</span>, <span class="st">"#c9a86a"</span><span class="op">)</span><span class="op">)</span>, col <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
 <span>  <span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vl_scene.html" class="external-link">draw</a></span><span class="op">(</span><span class="fu"><a href="https://r-vellum.github.io/vellum/reference/grob.html" class="external-link">text_grob</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">draw</a></span><span class="op">(</span><span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">text_grob</a></span><span class="op">(</span></span>
 <span>    <span class="st">"vellum"</span>, x <span class="op">=</span> <span class="fl">0.5</span>, y <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>    gp <span class="op">=</span> <span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vl_gpar.html" class="external-link">vl_gpar</a></span><span class="op">(</span>fontsize <span class="op">=</span> <span class="fl">44</span>, col <span class="op">=</span> <span class="st">"white"</span>, fontface <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: `draw()` was deprecated in vellum 0.24.0.</span></span>
+<span><span class="co">#&gt; ℹ Please use `vl_draw()` instead.</span></span>
+<span><span class="co">#&gt; Warning: `rect_grob()` was deprecated in vellum 0.24.0.</span></span>
+<span><span class="co">#&gt; ℹ Please use `vl_rect_grob()` instead.</span></span>
+<span><span class="co">#&gt; Warning: `linear_gradient()` was deprecated in vellum 0.24.0.</span></span>
+<span><span class="co">#&gt; ℹ Please use `vl_linear_gradient()` instead.</span></span>
+<span><span class="co">#&gt; Warning: `text_grob()` was deprecated in vellum 0.24.0.</span></span>
+<span><span class="co">#&gt; ℹ Please use `vl_text_grob()` instead.</span></span></code></pre></div>
 <div class="cell-output-display">
 <div>
 <figure><p><img src="ecosystem_files/figure-html/vellum-1.png" style="width:100.0%"></p>
@@ -219,7 +225,7 @@
 <p><code>vellumverse</code> is the front door; each package documents itself in full:</p>
 <ul>
 <li>
-<a href="https://r-vellum.github.io/vellum/" class="external-link">vellum</a>: grobs, units, viewports, the paint model, <code><a href="https://r-vellum.github.io/vellum/reference/datashade.html" class="external-link">datashade()</a></code>, grid interop, and <a href="https://r-vellum.github.io/vellum/articles/powerpoint.html" class="external-link">editable PowerPoint output</a>.</li>
+<a href="https://r-vellum.github.io/vellum/" class="external-link">vellum</a>: grobs, units, viewports, the paint model, <code><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">datashade()</a></code>, grid interop, and <a href="https://r-vellum.github.io/vellum/articles/powerpoint.html" class="external-link">editable PowerPoint output</a>.</li>
 <li>
 <a href="https://r-vellum.github.io/vellumplot/" class="external-link">vellumplot</a>: the full mark, scale, facet, coord, and theme reference.</li>
 <li>

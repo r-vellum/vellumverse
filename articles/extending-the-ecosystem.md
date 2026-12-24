@@ -13,17 +13,17 @@ ordinary R functions: nothing to register, nothing to teach the
 renderer.
 
 The first is a **grob factory**: a function that returns a single grob.
-[`datashade()`](https://r-vellum.github.io/vellum/reference/datashade.html)
+[`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 is exactly this: it returns one `raster_grob`, and a function that
 returns a grob is a first-class primitive that drops straight into
-[`draw()`](https://r-vellum.github.io/vellum/reference/vl_scene.html),
+[`draw()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
 inherits graphical parameters from its viewport, and renders to every
 backend.
 
 The second, for drawing that is more than one primitive, is a **scene
 helper**: a function that takes a scene, draws into it, and returns the
 scene. Because
-[`draw()`](https://r-vellum.github.io/vellum/reference/vl_scene.html)
+[`draw()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 takes one grob at a time, this is how you compose several primitives
 into a reusable unit that still chains in a pipe:
 
@@ -41,14 +41,21 @@ vl_scene(4, 2, bg = "white") |>
   marker(0.25, 0.5, "A") |>
   marker(0.5, 0.5, "B", fill = "#8a7350") |>
   marker(0.75, 0.5, "C")
+#> Warning: `draw()` was deprecated in vellum 0.24.0.
+#> ℹ Please use `vl_draw()` instead.
+#> Warning: `circle_grob()` was deprecated in vellum 0.24.0.
+#> ℹ Please use `vl_circle_grob()` instead.
+#> Warning: `text_grob()` was deprecated in vellum 0.24.0.
+#> ℹ Please use `vl_text_grob()` instead.
 ```
 
 ![](extending-the-ecosystem_files/figure-html/composite-1.png)
 
 Scene-in, scene-out means your helper composes with
-[`draw()`](https://r-vellum.github.io/vellum/reference/vl_scene.html),
-[`push()`](https://r-vellum.github.io/vellum/reference/vl_scene.html),
-and [`pop()`](https://r-vellum.github.io/vellum/reference/vl_scene.html)
+[`draw()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
+[`push()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
+and
+[`pop()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 like any built-in verb.
 
 ## 2. Custom themes: restyle without new machinery
@@ -96,7 +103,7 @@ the scene:
 - Those are compiled onto the `vellum` grobs as their `key` (identity)
   and `meta` (the rest).
 - `vellumwidget` reads them back out of the compiled scene (via
-  [`scene_model()`](https://r-vellum.github.io/vellum/reference/scene_model.html))
+  [`scene_model()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html))
   and wires up the widget.
 
 The practical consequence: **you can make a bespoke `vellum` scene
@@ -131,7 +138,7 @@ The deepest seam is
 the S7 generic that every consumer calls to turn *something* into a
 renderable scene. `vellumplot` registers a method for its plot spec;
 that is how
-[`render()`](https://r-vellum.github.io/vellum/reference/vl_scene.html)
+[`render()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
 and `as_widget()` accept a `vellumplot` plot at all. If you have your
 own object (a model, a spatial structure, a domain-specific plot type),
 you can register a method that compiles it into a `vellum` scene, and
@@ -160,7 +167,7 @@ as_widget(p)              # works: vellumwidget compiles via the same seam
 ```
 
 Registering that one method is what makes
-[`render()`](https://r-vellum.github.io/vellum/reference/vl_scene.html),
+[`render()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
 `render_plot()`, and `as_widget()` all accept your object; they never
 see `my_plot`, only the scene it compiles to.
 
