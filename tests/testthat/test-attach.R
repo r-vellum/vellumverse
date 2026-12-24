@@ -201,3 +201,25 @@ test_that("the family note wraps to fit an 80-column console", {
   expect_true(all(cli::ansi_nchar(msg) <= 78L))
   expect_match(cli::ansi_strip(msg[[2]]), "^  ")
 })
+
+test_that("vellum's deprecated aliases are not reported as conflicts", {
+  deprecated <- vellum_deprecated_aliases()
+  skip_if(length(deprecated) == 0L, "this vellum has no deprecated aliases")
+  old <- deprecated[[1]]
+  fake <- list(function() NULL, function() NULL)
+  names(fake) <- c(old, "vl_scene")
+  withr::local_package("vellum")
+  attach(fake, name = "package:vellumversefake", warn.conflicts = FALSE)
+  withr::defer(detach("package:vellumversefake"))
+
+  x <- vellumverse_conflicts()
+  expect_false(old %in% names(x))
+  expect_true("vl_scene" %in% names(x))
+})
+
+test_that("the deprecated aliases are vellum's exported, documented old names", {
+  deprecated <- vellum_deprecated_aliases()
+  skip_if(length(deprecated) == 0L, "this vellum has no deprecated aliases")
+  expect_true(all(deprecated %in% getNamespaceExports("vellum")))
+  expect_false(any(startsWith(deprecated, "vl_")))
+})

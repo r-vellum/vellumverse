@@ -7,9 +7,12 @@
 #' when `vellumverse` is attached.
 #'
 #' Overlaps *within* the ecosystem (a vellumplot function masking a vellum
-#' function of the same name that does something different, such as
-#' `pdf_pages()`) are by design: they are summarised on a single line rather
-#' than listed as conflicts. Identical re-exports are not reported at all.
+#' function of the same name that does something different) are by design:
+#' they are summarised on a single line rather than listed as conflicts.
+#' Identical re-exports are not reported at all, and neither are vellum's
+#' deprecated aliases (`describe()`, `render()`, ...; see
+#' [vellum-deprecated][vellum::vellum-deprecated]): they stay exported for one release so old
+#' code keeps working, but new code calls their `vl_` replacements.
 #'
 #' The report printed by `library(vellumverse)` counts a package that masks
 #' more than five functions of another package on one line (for example
@@ -36,7 +39,13 @@ vellumverse_conflicts <- function() {
     any(pkgs_with %in% pkgs)
   })
 
-  conflict_funs <- lapply(names(conflict_funs), confirm_conflict, conflict_funs)
+  deprecated <- vellum_deprecated_aliases()
+  conflict_funs <- lapply(
+    names(conflict_funs),
+    confirm_conflict,
+    conflict_funs,
+    deprecated = deprecated
+  )
   conflict_funs <- purrr_compact(conflict_funs)
 
   structure(
@@ -159,8 +168,9 @@ conflict_lines <- function(x) {
   )
 }
 
-# A note summarising the overlaps inside the ecosystem (e.g. vellumplot's
-# pdf_pages() masking vellum's), which are by design and not worth a line each.
+# A note summarising the overlaps inside the ecosystem (a vellumplot function
+# masking a different vellum function of the same name), which are by design
+# and not worth a line each.
 family_conflict_line <- function(x) {
   if (length(x) == 0) {
     return(NULL)
@@ -190,12 +200,20 @@ family_conflict_line <- function(x) {
   cli::ansi_strwrap(line, width = banner_width(), exdent = 2)
 }
 
-confirm_conflict <- function(name, conflicts) {
+confirm_conflict <- function(name, conflicts, deprecated = character()) {
   pkgs <- conflicts[[name]]
 
   # Only interested in functions
   objs <- lapply(pkgs, function(pkg) get(name, pos = pkg))
-  objs <- purrr_keep(objs, is.function)
+  keep <- vapply(objs, is.function, logical(1))
+  # A deprecated vellum alias, whether attached from vellum or re-exported by
+  # a sibling, masks nothing anyone should call.
+  if (name %in% deprecated) {
+    alias <- getExportedValue("vellum", name)
+    keep <- keep & !vapply(objs, identical, logical(1), alias)
+  }
+  pkgs <- pkgs[keep]
+  objs <- objs[keep]
   if (length(objs) <= 1) {
     return(NULL)
   }
@@ -222,6 +240,21 @@ print.vellumverse_conflicts <- function(x, ...) {
     cli::cat_line(msg)
   }
   invisible(x)
+}
+
+# The names of vellum's deprecated aliases: the aliases of its
+# `vellum-deprecated` help topic, read from the installed help index. Reading
+# them from vellum keeps the list in step with each vellum release, and the
+# help index is there whether or not vellum still has aliases (none once they
+# are removed).
+vellum_deprecated_aliases <- function() {
+  path <- system.file("help", "aliases.rds", package = "vellum")
+  if (!nzchar(path)) {
+    return(character())
+  }
+  aliases <- tryCatch(readRDS(path), error = function(e) character())
+  topics <- names(aliases)[aliases == "vellum-deprecated"]
+  intersect(topics, getNamespaceExports("vellum"))
 }
 
 ls_env <- function(env) {

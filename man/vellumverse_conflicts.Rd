@@ -21,9 +21,12 @@ when \code{vellumverse} is attached.
 }
 \details{
 Overlaps \emph{within} the ecosystem (a vellumplot function masking a vellum
-function of the same name that does something different, such as
-\code{pdf_pages()}) are by design: they are summarised on a single line rather
-than listed as conflicts. Identical re-exports are not reported at all.
+function of the same name that does something different) are by design:
+they are summarised on a single line rather than listed as conflicts.
+Identical re-exports are not reported at all, and neither are vellum's
+deprecated aliases (\code{describe()}, \code{render()}, ...; see
+\link[vellum:vellum-deprecated]{vellum-deprecated}): they stay exported for one release so old
+code keeps working, but new code calls their \code{vl_} replacements.
 
 The report printed by \code{library(vellumverse)} counts a package that masks
 more than five functions of another package on one line (for example
