@@ -198,7 +198,7 @@ as well, so it should not be filed as a `grid` problem. Styling in the
 vellum ecosystem means meeting
 [`vl_gpar()`](https://r-vellum.github.io/vellum/reference/vl_gpar.html)
 at the primitive level,
-[`style()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vl_style()`](https://r-vellum.github.io/vellum/reference/vl_style.html)
 for a reusable named bundle of those parameters, `theme()` plus the
 `element_*()` family and the `theme_*()` presets at the grammar level,
 and `tooltip_options(style =)` and friends (which are CSS) once a scene
@@ -233,7 +233,7 @@ untouched siblings too, which turns a one-node edit into work
 proportional to the whole scene. That is a trap for any retained-mode
 design in R, not a flaw peculiar to `grid` — `vellum` shipped with the
 same bug in
-[`edit_node()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vl_edit_node()`](https://r-vellum.github.io/vellum/reference/vl_node_names.html)
 and had to be taught to *construct* new nodes rather than assign into
 old ones. Worth naming, because it is easy to mistake for a design
 difference when it is a language one.

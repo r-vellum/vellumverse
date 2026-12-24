@@ -66,7 +66,7 @@ render_plot(p, file.path(out, "penguins.pptx"))
 ```
 
 For a deck,
-[`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vellum::vl_pptx_pages()`](https://r-vellum.github.io/vellum/reference/vl_pptx_pages.html)
 writes one slide per plot:
 
 ``` r
@@ -75,26 +75,24 @@ p2 <- vplot(peng, width = 6, height = 4) |>
   mark_bar(x = island, fill = species) |>
   labs(title = "Where each species was sampled")
 
-vellum::pptx_pages(list(p, p2), file.path(out, "penguins-deck.pptx"))
-#> Warning: `pptx_pages()` was deprecated in vellum 0.24.0.
-#> ℹ Please use `vl_pptx_pages()` instead.
+vellum::vl_pptx_pages(list(p, p2), file.path(out, "penguins-deck.pptx"))
 ```
 
 To place a plot on a slide of an existing deck, or one built from your
 house template, wrap it in
-[`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vellum::vl_as_dml()`](https://r-vellum.github.io/vellum/reference/vl_as_dml.html)
 and hand it to `officer::ph_with()`; see [One scene, many
 outputs](https://r-vellum.github.io/vellumverse/articles/one-scene-many-outputs.html#output-4-editable-slides).
 
 ## A multi-page PDF
 
-[`pdf_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vl_pdf_pages()`](https://r-vellum.github.io/vellum/reference/vl_pdf_pages.html)
 writes a list of plots into one PDF, one plot per page. Each page keeps
 its own plot’s size.
 
 ``` r
 
-pdf_pages(list(p, p2), file.path(out, "report.pdf"))
+vl_pdf_pages(list(p, p2), file.path(out, "report.pdf"))
 ```
 
 Given a single *faceted* plot instead, it writes one page per facet,
@@ -106,12 +104,12 @@ by_island <- vplot(peng, width = 6, height = 4) |>
   mark_point(x = flipper_len, y = body_mass, color = species) |>
   facet_wrap(~island)
 
-pdf_pages(by_island, file.path(out, "by-island.pdf"))
+vl_pdf_pages(by_island, file.path(out, "by-island.pdf"))
 ```
 
 ## Many files at once
 
-[`render_all()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vl_render_all()`](https://r-vellum.github.io/vellum/reference/vl_render_all.html)
 renders a list of plots to a list of paths. On Linux it spreads them
 across CPU cores; on macOS it renders them in turn unless you give
 `workers`, since forked workers can crash in the system font library
@@ -129,7 +127,7 @@ plots <- lapply(levels(peng$species), function(s) {
 })
 paths <- file.path(out, paste0(tolower(levels(peng$species)), ".png"))
 
-render_all(plots, paths)
+vl_render_all(plots, paths)
 basename(paths)
 #> [1] "adelie.png"    "chinstrap.png" "gentoo.png"
 ```
@@ -143,7 +141,7 @@ names(plots) <- tolower(levels(peng$species))
 by_name <- file.path(out, "by-name")
 dir.create(by_name, showWarnings = FALSE)
 
-render_all(plots, by_name)
+vl_render_all(plots, by_name)
 list.files(by_name)
 #> [1] "adelie.png"    "chinstrap.png" "gentoo.png"
 ```
@@ -203,9 +201,9 @@ next to the HTML file, and the two must travel together.
 | Paste a figure into a document, chat or slide as a picture | PNG, `render_plot(p, "x.png", dpi = 300)` |
 | A figure for a web page | SVG, `render_plot(p, "x.svg")`, or print it in Quarto |
 | A figure for a journal | PDF, `render_plot(p, "x.pdf")` |
-| A slide someone else will edit | `render_plot(p, "x.pptx")`, [`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html) or [`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html) |
-| A report of many plots | [`pdf_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html) |
-| One file per plot, fast | [`render_all()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html) |
+| A slide someone else will edit | `render_plot(p, "x.pptx")`, [`vellum::vl_pptx_pages()`](https://r-vellum.github.io/vellum/reference/vl_pptx_pages.html) or [`vellum::vl_as_dml()`](https://r-vellum.github.io/vellum/reference/vl_as_dml.html) |
+| A report of many plots | [`vl_pdf_pages()`](https://r-vellum.github.io/vellum/reference/vl_pdf_pages.html) |
+| One file per plot, fast | [`vl_render_all()`](https://r-vellum.github.io/vellum/reference/vl_render_all.html) |
 | Movement | `anim_save()` to `.gif`, `.png` or `.svg` |
 | Something readers can explore | `as_widget()` and [`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html) |
 

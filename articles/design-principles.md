@@ -45,7 +45,7 @@ layout, and rendering all live in Rust; R describes what to draw. A
 separate, optional grid-to-vellum translator
 ([`as_vellum()`](https://r-vellum.github.io/vellum/reference/as_vellum.html)
 /
-[`render_grid()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html))
+[`vl_render_grid()`](https://r-vellum.github.io/vellum/reference/as_vellum.html))
 gives the ecosystem reach of the first approach as a secondary mode, so
 existing `grid`, `ggplot2`, and `lattice` output can render through the
 same backend.
@@ -69,14 +69,14 @@ repaint-boundary cache keys on when deciding what it can reuse.
 library(vellum)
 
 scene <- vl_scene(width = 6, height = 4) |>
-  push(vl_viewport(xscale = c(0, 10), yscale = c(0, 100))) |>
-  draw(rect_grob(name = "panel-bg", gp = vl_gpar(fill = "grey95", col = NA))) |>
-  draw(lines_grob(x = vl_unit(1:9, "native"),
+  vl_push(vl_viewport(xscale = c(0, 10), yscale = c(0, 100))) |>
+  vl_draw(vl_rect_grob(name = "panel-bg", gp = vl_gpar(fill = "grey95", col = NA))) |>
+  vl_draw(vl_lines_grob(x = vl_unit(1:9, "native"),
                   y = vl_unit(c(10, 40, 35, 80, 60, 90, 55, 70, 30), "native"),
                   gp = vl_gpar(col = "steelblue", lwd = 2)))
 
-node_names(scene)                                    # inspect the tree
-scene <- edit_node(scene, "panel-bg", gp = vl_gpar(fill = "grey90"))
+vl_node_names(scene)                                    # inspect the tree
+scene <- vl_edit_node(scene, "panel-bg", gp = vl_gpar(fill = "grey90"))
 ```
 
 This speaks to the “missing middle layer” from the critique, though the
@@ -94,9 +94,9 @@ new scene; nothing was drawn, so nothing has to be undrawn.
 `grid` navigates its regions through a mutable push/pop stack, so a
 drawing call’s meaning depends on invisible current state. `vellum`
 threads context functionally instead:
-[`push()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vl_push()`](https://r-vellum.github.io/vellum/reference/vl_scene.html)
 and
-[`draw()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vl_draw()`](https://r-vellum.github.io/vellum/reference/vl_scene.html)
 pass the scene along a pipeline, and you navigate by node name rather
 than by a global “current viewport”. The viewport model, regions with
 their own coordinate systems, is kept, because it is one of `grid`’s
@@ -134,7 +134,7 @@ number, available before anything is drawn, so layout can be a
 computation rather than a negotiation.
 
 The same property is what makes
-[`why_size()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vl_why_size()`](https://r-vellum.github.io/vellum/reference/vl_why_size.html)
 possible: a named viewport’s resolved width can be reported, with what
 determined it, before a page exists.
 
@@ -214,10 +214,10 @@ shapes) share one walk over the same tree:
 
 ``` r
 
-render(scene, "plot.png")    # raster
-render(scene, "plot.svg")    # vector
-render(scene, "plot.pdf")    # vector
-render(scene, "plot.pptx")   # editable PowerPoint shapes
+vl_render(scene, "plot.png")    # raster
+vl_render(scene, "plot.svg")    # vector
+vl_render(scene, "plot.pdf")    # vector
+vl_render(scene, "plot.pptx")   # editable PowerPoint shapes
 ```
 
 The critique notes that device differences leak into the result.
@@ -239,7 +239,7 @@ batched primitives so a thousand points are not a thousand heavyweight
 objects, a persistent glyph cache, a repaint-boundary sub-raster cache
 and an object-identity render cache so unchanged scenes and subtrees are
 reused rather than redrawn, and an aggregate-then-shade path
-([`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html))
+([`vl_datashade()`](https://r-vellum.github.io/vellum/reference/vl_datashade.html))
 that bins millions of points into a density raster the size of the
 output rather than drawing each one. The distinction that makes this
 work is between a *semantic* layer and its *optimized rendering
@@ -250,7 +250,7 @@ representation*: a million-point scatter need not be a million objects.
 Some capabilities are not separate features so much as consequences of
 keeping the scene *and* its resolved geometry. `vellum` can pick the
 topmost object under a point
-([`hit_test()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)),
+([`vl_hit_test()`](https://r-vellum.github.io/vellum/reference/vl_hit_test.html)),
 which `grid` never offered beyond `grid.locator()`’s single interactive
 click. The pick is a colour pick-buffer compiled by the same transform,
 clip, and paint-order code that drew the scene, so it cannot disagree

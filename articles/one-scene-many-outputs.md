@@ -16,7 +16,7 @@ concrete, laid-out tree of drawing primitives) through a single generic,
 Everything downstream consumes that scene:
 
 - `vellum`’s
-  [`render()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+  [`vl_render()`](https://r-vellum.github.io/vellum/reference/vl_scene.html)
   writes the scene to a file, choosing raster, vector or PowerPoint from
   the extension.
 - `vellumwidget`’s `as_widget()` turns the same scene into an HTML
@@ -127,19 +127,19 @@ group you can ungroup, recolour or move. No other package is needed.
 render_plot(p, "fuel.pptx")
 ```
 
-[`vellum::pptx_pages()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vellum::vl_pptx_pages()`](https://r-vellum.github.io/vellum/reference/vl_pptx_pages.html)
 writes several plots (or scenes) as the slides of one deck, also without
 officer:
 
 ``` r
 
 p2 <- vplot(df) |> mark_histogram(x = mpg, bins = 10)
-vellum::pptx_pages(list(p, p2), "fuel-deck.pptx")
+vellum::vl_pptx_pages(list(p, p2), "fuel-deck.pptx")
 ```
 
 To place a plot on a slide of a deck you build with
 [officer](https://davidgohel.github.io/officer/), wrap it in
-[`vellum::as_dml()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vellum::vl_as_dml()`](https://r-vellum.github.io/vellum/reference/vl_as_dml.html)
 and hand it to `officer::ph_with()`. The plot is laid out again at the
 size of the placeholder, so its text keeps its point size and nothing is
 stretched:
@@ -150,7 +150,7 @@ doc <- officer::read_pptx()
 doc <- officer::add_slide(doc, layout = "Title and Content")
 doc <- officer::ph_with(doc, "Fuel economy",
                         location = officer::ph_location_type("title"))
-doc <- officer::ph_with(doc, vellum::as_dml(p),
+doc <- officer::ph_with(doc, vellum::vl_as_dml(p),
                         location = officer::ph_location_type("body"))
 print(doc, target = "fuel-officer.pptx")
 ```
@@ -175,7 +175,7 @@ one compiled scene:
   a spec and let the calling context (a Quarto chunk, a Shiny app, a
   batch job writing PDFs) decide how to realise it.
 - **Bare `vellum` scenes get the same treatment.** `as_widget()` and
-  [`render()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+  [`vl_render()`](https://r-vellum.github.io/vellum/reference/vl_scene.html)
   accept a hand-built `vellum` scene too, so a bespoke visual made with
   grobs travels the same roads as a grammar plot.
 
@@ -187,12 +187,12 @@ The same rendering exists one layer down, without the grammar. A
 ``` r
 
 s <- vl_scene(4, 3) |>
-  draw(circle_grob(r = 0.3, gp = vl_gpar(fill = "tomato", col = NA)))
+  vl_draw(vl_circle_grob(r = 0.3, gp = vl_gpar(fill = "tomato", col = NA)))
 
-render(s, "out.png")   # raster   (tiny-skia)
-render(s, "out.svg")   # vector   (hand-rolled SVG)
-render(s, "out.pdf")   # vector   (krilla)
-render(s, "out.pptx")  # slide    (DrawingML shapes)
+vl_render(s, "out.png")   # raster   (tiny-skia)
+vl_render(s, "out.svg")   # vector   (hand-rolled SVG)
+vl_render(s, "out.pdf")   # vector   (krilla)
+vl_render(s, "out.pptx")  # slide    (DrawingML shapes)
 as_widget(s)           # interactive widget
 ```
 

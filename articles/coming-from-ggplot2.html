@@ -234,7 +234,7 @@
 <tr class="odd">
 <td><code>labs(x = expression(alpha^2))</code></td>
 <td>
-<code>labs(x = expression(alpha^2))</code>, <code>plotmath("alpha^2")</code>, or TeX with <code>tex()</code>
+<code>labs(x = expression(alpha^2))</code>, <code>vl_plotmath("alpha^2")</code>, or TeX with <code>vl_tex()</code>
 </td>
 </tr>
 <tr class="even">
@@ -274,7 +274,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>labs()</code> typesets an <code><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression()</a></code> (or a quoted call) as plotmath, as in <code>ggplot2</code>. <code>plotmath()</code> takes the same markup as a string, and TeX goes in <code>tex()</code> or between <code>$...$</code> inside <code>md()</code>.</p>
+<p><code>labs()</code> typesets an <code><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression()</a></code> (or a quoted call) as plotmath, as in <code>ggplot2</code>. <code>vl_plotmath()</code> takes the same markup as a string, and TeX goes in <code>vl_tex()</code> or between <code>$...$</code> inside <code>vl_md()</code>.</p>
 <p>Note that spelling: <code>vellumplot</code> uses American <code>color</code> as the primary aesthetic name (with <code>colour</code>/<code>fill</code> accepted where it makes sense).</p>
 <p>Animation (<code>gganimate</code>) and composition (<code>patchwork</code>) are built in:</p>
 <table class="table caption-top">

@@ -54,7 +54,7 @@ shows you the spec without drawing it.
 | `facet_wrap(~z, labeller = label_both)` | `facet_wrap(~z, labeller = label_both)` |
 | `labeller = label_parsed` / `label_wrap_gen(20)` | `labeller = label_parsed` / `label_wrap_gen(20)` |
 | `guides(x = guide_axis(angle = 45))` | `guides(x = guide_axis(angle = 45))` |
-| `labs(x = expression(alpha^2))` | `labs(x = expression(alpha^2))`, `plotmath("alpha^2")`, or TeX with `tex()` |
+| `labs(x = expression(alpha^2))` | `labs(x = expression(alpha^2))`, `vl_plotmath("alpha^2")`, or TeX with `vl_tex()` |
 | `geom_text(parse = TRUE)` | `mark_text(parse = TRUE)` |
 | `coord_flip()` / `coord_polar()` | `coord_flip()` / `coord_polar()` |
 | `theme_minimal()` | `theme_minimal()` |
@@ -65,8 +65,9 @@ shows you the spec without drawing it.
 
 `labs()` typesets an
 [`expression()`](https://rdrr.io/r/base/expression.html) (or a quoted
-call) as plotmath, as in `ggplot2`. `plotmath()` takes the same markup
-as a string, and TeX goes in `tex()` or between `$...$` inside `md()`.
+call) as plotmath, as in `ggplot2`. `vl_plotmath()` takes the same
+markup as a string, and TeX goes in `vl_tex()` or between `$...$` inside
+`vl_md()`.
 
 Note that spelling: `vellumplot` uses American `color` as the primary
 aesthetic name (with `colour`/`fill` accepted where it makes sense).

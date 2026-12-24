@@ -8,7 +8,7 @@ Its job is to install and attach the three packages that make up the
 
 library(vellumverse)
 #> ── Attaching packages ────────────────────────────── vellumverse 0.7.0.9000 ──
-#> ✔ vellum 0.23.0.9000 ✔ vellumplot 0.31.0.9000
+#> ✔ vellum 0.23.0.9001 ✔ vellumplot 0.31.0.9001
 #> ✔ vellumwidget 0.22.1.9000
 ```
 
@@ -40,32 +40,24 @@ layout in process rather than asking a device, one solved scene draws to
 raster, to vector, or (through its DrawingML backend) to a PowerPoint
 slide of editable shapes with the same geometry — and, once solved, it
 can tell you that geometry:
-[`scene_model()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vl_scene_model()`](https://r-vellum.github.io/vellum/reference/vl_scene_model.html)
 returns a row per drawn element with its data key and device-pixel box,
 and
-[`hit_test()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+[`vl_hit_test()`](https://r-vellum.github.io/vellum/reference/vl_hit_test.html)
 says which node is under a point. That read-back is what the layer above
 the grammar is built on.
 
 ``` r
 
 vl_scene(width = 4, height = 2.4, bg = "white") |>
-  draw(rect_grob(
+  vl_draw(vl_rect_grob(
     width = 0.9, height = 0.8,
-    gp = vl_gpar(fill = linear_gradient(c("#6b4f2c", "#c9a86a")), col = NA)
+    gp = vl_gpar(fill = vl_linear_gradient(c("#6b4f2c", "#c9a86a")), col = NA)
   )) |>
-  draw(text_grob(
+  vl_draw(vl_text_grob(
     "vellum", x = 0.5, y = 0.5,
     gp = vl_gpar(fontsize = 44, col = "white", fontface = "bold")
   ))
-#> Warning: `draw()` was deprecated in vellum 0.24.0.
-#> ℹ Please use `vl_draw()` instead.
-#> Warning: `rect_grob()` was deprecated in vellum 0.24.0.
-#> ℹ Please use `vl_rect_grob()` instead.
-#> Warning: `linear_gradient()` was deprecated in vellum 0.24.0.
-#> ℹ Please use `vl_linear_gradient()` instead.
-#> Warning: `text_grob()` was deprecated in vellum 0.24.0.
-#> ℹ Please use `vl_text_grob()` instead.
 ```
 
 ![](ecosystem_files/figure-html/vellum-1.png)
@@ -125,7 +117,7 @@ layers agreeing on one contract.
 
 - [vellum](https://r-vellum.github.io/vellum/): grobs, units, viewports,
   the paint model,
-  [`datashade()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html),
+  [`vl_datashade()`](https://r-vellum.github.io/vellum/reference/vl_datashade.html),
   grid interop, and [editable PowerPoint
   output](https://r-vellum.github.io/vellum/articles/powerpoint.html).
 - [vellumplot](https://r-vellum.github.io/vellumplot/): the full mark,
