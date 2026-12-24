@@ -21,7 +21,10 @@ test_that("nothing to attach yields no message", {
 test_that("vellumverse_conflicts() returns a printable conflicts object", {
   x <- vellumverse_conflicts()
   expect_s3_class(x, "vellumverse_conflicts")
-  expect_output(print(x)) # either "No conflicts." or a conflict list
+  # a conflict list on the console, or "No conflicts." as a message
+  msgs <- character()
+  out <- capture.output(msgs <- testthat::capture_messages(print(x)))
+  expect_gt(length(c(out, msgs)), 0L)
 })
 
 test_that("vellumverse.quiet silences the banner but still attaches the core", {
@@ -200,4 +203,92 @@ test_that("the family note wraps to fit an 80-column console", {
   expect_gt(length(msg), 1L)
   expect_true(all(cli::ansi_nchar(msg) <= 78L))
   expect_match(cli::ansi_strip(msg[[2]]), "^  ")
+})
+
+# Attaches a fake package exporting `funs` for the rest of the calling test.
+local_fake_package <- function(name, funs, env = parent.frame()) {
+  attach(funs, name = paste0("package:", name), warn.conflicts = FALSE)
+  withr::defer(detach(paste0("package:", name), character.only = TRUE), env)
+}
+
+test_that("a deprecated vellum alias masking another package is reported, marked", {
+  deprecated <- vellum_deprecated_aliases()
+  skip_if(length(deprecated) == 0L, "this vellum has no deprecated aliases")
+  old <- deprecated[[1]]
+  withr::local_package("vellum")
+  local_fake_package(
+    "vellumversefake",
+    stats::setNames(list(function() NULL), old)
+  )
+
+  x <- vellumverse_conflicts()
+  expect_true(old %in% names(x))
+  expect_identical(x[[old]]$deprecated, "vellum")
+  expect_false(x[[old]]$family)
+
+  local_reproducible_output(width = 80)
+  line <- cli::ansi_strip(conflict_lines(x[old]))
+  expect_match(
+    line,
+    sprintf("vellumversefake::%s masks vellum (deprecated)", old),
+    fixed = TRUE
+  )
+  expect_lte(nchar(line), 80L)
+})
+
+test_that("a deprecated alias that masks another package is marked as the winner", {
+  local_reproducible_output(width = 80)
+  x <- .fake_conflicts(list(
+    name = "spread",
+    pkgs = c("vellum", "tidyr"),
+    family = FALSE,
+    deprecated = "vellum"
+  ))
+  msg <- cli::ansi_strip(vellumverse_conflict_message(x))
+  expect_true(any(grepl(
+    "vellum::spread (deprecated) masks tidyr",
+    msg,
+    fixed = TRUE
+  )))
+  expect_true(all(nchar(msg) <= 80L))
+})
+
+test_that("a deprecated vellum alias clashing only inside the ecosystem is not reported", {
+  deprecated <- vellum_deprecated_aliases()
+  skip_if(length(deprecated) == 0L, "this vellum has no deprecated aliases")
+  old <- deprecated[[1]]
+  withr::local_package("vellum")
+  # an ecosystem package with its own function of the same name, and one with
+  # a copy of the alias itself
+  local_mocked_bindings(
+    vellumverse_packages = function(include_self = TRUE) {
+      c("vellum", "vellumplot", "vellumwidget", "vellumversefake")
+    }
+  )
+  local_fake_package(
+    "vellumversefake",
+    stats::setNames(list(function() NULL), old)
+  )
+  x <- vellumverse_conflicts()
+  expect_false(old %in% names(x))
+
+  # copies of the alias count once against a package outside the ecosystem
+  local_fake_package(
+    "vellumversecopy",
+    stats::setNames(list(getExportedValue("vellum", old)), old)
+  )
+  local_fake_package(
+    "vellumverseother",
+    stats::setNames(list(function() 1), old)
+  )
+  x <- vellumverse_conflicts()
+  expect_true(old %in% names(x))
+  expect_identical(sum(x[[old]]$pkgs %in% c("vellum", "vellumversecopy")), 1L)
+})
+
+test_that("the deprecated aliases are vellum's exported, documented old names", {
+  deprecated <- vellum_deprecated_aliases()
+  skip_if(length(deprecated) == 0L, "this vellum has no deprecated aliases")
+  expect_true(all(deprecated %in% getNamespaceExports("vellum")))
+  expect_false(any(startsWith(deprecated, "vl_")))
 })

@@ -7,9 +7,16 @@
 #' when `vellumverse` is attached.
 #'
 #' Overlaps *within* the ecosystem (a vellumplot function masking a vellum
-#' function of the same name that does something different, such as
-#' `pdf_pages()`) are by design: they are summarised on a single line rather
-#' than listed as conflicts. Identical re-exports are not reported at all.
+#' function of the same name that does something different) are by design:
+#' they are summarised on a single line rather than listed as conflicts.
+#' Identical re-exports are not reported at all. vellum's deprecated aliases
+#' (`describe()`, `render()`, `spread()`, ...; see
+#' [vellum-deprecated][vellum::vellum-deprecated]) stay exported for one
+#' release so old code keeps working: a clash between one and another
+#' ecosystem package is not reported, but one with a package outside the
+#' ecosystem is, with the alias marked `(deprecated)` (for example
+#' `vellum::spread (deprecated) masks tidyr`), since it still decides which
+#' function a call reaches until vellum removes it.
 #'
 #' The report printed by `library(vellumverse)` counts a package that masks
 #' more than five functions of another package on one line (for example
@@ -19,8 +26,10 @@
 #'
 #' @return An S3 object of class `"vellumverse_conflicts"`, a named list with
 #'   one entry per conflicted function: its `name`, the `pkgs` that export it
-#'   (in search-path order), and `family`, `TRUE` when every one of those
-#'   packages belongs to the vellum ecosystem. Has a print method.
+#'   (in search-path order), `family`, `TRUE` when every one of those
+#'   packages belongs to the vellum ecosystem, and `deprecated`, the package
+#'   among `pkgs` whose function is a deprecated vellum alias (empty when
+#'   none is). Has a print method.
 #' @export
 #' @examples
 #' vellumverse_conflicts()
@@ -36,7 +45,13 @@ vellumverse_conflicts <- function() {
     any(pkgs_with %in% pkgs)
   })
 
-  conflict_funs <- lapply(names(conflict_funs), confirm_conflict, conflict_funs)
+  deprecated <- vellum_deprecated_aliases()
+  conflict_funs <- lapply(
+    names(conflict_funs),
+    confirm_conflict,
+    conflict_funs,
+    deprecated = deprecated
+  )
   conflict_funs <- purrr_compact(conflict_funs)
 
   structure(
@@ -141,10 +156,24 @@ conflict_lines <- function(x) {
   pkgs <- lapply(x, function(conflict) conflict$pkgs)
   others <- lapply(pkgs, function(p) p[-1])
   winner <- vapply(pkgs, function(p) p[[1]], character(1))
-  funs <- format(vapply(x, function(conflict) conflict$name, character(1)))
+  # A deprecated vellum alias says so, wherever it stands in the clash.
+  dep <- lapply(x, function(conflict) as.character(conflict$deprecated))
+  tag <- " (deprecated)"
+  funs <- vapply(x, function(conflict) conflict$name, character(1))
+  funs <- format(paste0(
+    funs,
+    ifelse(mapply(`%in%`, winner, dep), tag, "")
+  ))
   pkg_names <- vapply(
-    others,
-    function(p) paste0(cli::col_blue(p), collapse = ", "),
+    seq_along(others),
+    function(i) {
+      p <- others[[i]]
+      paste0(
+        cli::col_blue(p),
+        ifelse(p %in% dep[[i]], tag, ""),
+        collapse = ", "
+      )
+    },
     character(1)
   )
 
@@ -159,8 +188,9 @@ conflict_lines <- function(x) {
   )
 }
 
-# A note summarising the overlaps inside the ecosystem (e.g. vellumplot's
-# pdf_pages() masking vellum's), which are by design and not worth a line each.
+# A note summarising the overlaps inside the ecosystem (a vellumplot function
+# masking a different vellum function of the same name), which are by design
+# and not worth a line each.
 family_conflict_line <- function(x) {
   if (length(x) == 0) {
     return(NULL)
@@ -190,12 +220,14 @@ family_conflict_line <- function(x) {
   cli::ansi_strwrap(line, width = banner_width(), exdent = 2)
 }
 
-confirm_conflict <- function(name, conflicts) {
+confirm_conflict <- function(name, conflicts, deprecated = character()) {
   pkgs <- conflicts[[name]]
 
   # Only interested in functions
   objs <- lapply(pkgs, function(pkg) get(name, pos = pkg))
-  objs <- purrr_keep(objs, is.function)
+  keep <- vapply(objs, is.function, logical(1))
+  pkgs <- gsub("^package:", "", pkgs[keep])
+  objs <- objs[keep]
   if (length(objs) <= 1) {
     return(NULL)
   }
@@ -205,11 +237,34 @@ confirm_conflict <- function(name, conflicts) {
     return(NULL)
   }
 
-  pkgs <- gsub("^package:", "", pkgs)
+  # A deprecated vellum alias, attached from vellum or re-exported by a
+  # sibling, clashes with nothing inside the ecosystem that matters: it goes
+  # in the next release. It still decides which function a call reaches when
+  # it meets another package's function of the same name, so that clash is
+  # reported, with the alias marked as deprecated.
+  is_alias <- logical(length(objs))
+  if (name %in% deprecated) {
+    alias <- getExportedValue("vellum", name)
+    is_alias <- vapply(objs, identical, logical(1), alias)
+  }
+  if (any(is_alias)) {
+    if (all(pkgs[!is_alias] %in% vellumverse_packages())) {
+      return(NULL)
+    }
+    # Copies of the alias are one function: keep the first a call reaches.
+    first <- which(is_alias)[[1]]
+    drop <- is_alias & seq_along(pkgs) != first
+    pkgs <- pkgs[!drop]
+    deprecated_pkg <- pkgs[[match(first, which(!drop))]]
+  } else {
+    deprecated_pkg <- character()
+  }
+
   list(
     name = name,
     pkgs = pkgs,
-    family = all(pkgs %in% vellumverse_packages())
+    family = all(pkgs %in% vellumverse_packages()),
+    deprecated = deprecated_pkg
   )
 }
 
@@ -222,6 +277,21 @@ print.vellumverse_conflicts <- function(x, ...) {
     cli::cat_line(msg)
   }
   invisible(x)
+}
+
+# The names of vellum's deprecated aliases: the aliases of its
+# `vellum-deprecated` help topic, read from the installed help index. Reading
+# them from vellum keeps the list in step with each vellum release, and the
+# help index is there whether or not vellum still has aliases (none once they
+# are removed).
+vellum_deprecated_aliases <- function() {
+  path <- system.file("help", "aliases.rds", package = "vellum")
+  if (!nzchar(path)) {
+    return(character())
+  }
+  aliases <- tryCatch(readRDS(path), error = function(e) character())
+  topics <- names(aliases)[aliases == "vellum-deprecated"]
+  intersect(topics, getNamespaceExports("vellum"))
 }
 
 ls_env <- function(env) {
