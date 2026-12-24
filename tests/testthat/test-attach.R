@@ -21,7 +21,10 @@ test_that("nothing to attach yields no message", {
 test_that("vellumverse_conflicts() returns a printable conflicts object", {
   x <- vellumverse_conflicts()
   expect_s3_class(x, "vellumverse_conflicts")
-  expect_output(print(x)) # either "No conflicts." or a conflict list
+  # a conflict list on the console, or "No conflicts." as a message
+  msgs <- character()
+  out <- capture.output(msgs <- testthat::capture_messages(print(x)))
+  expect_gt(length(c(out, msgs)), 0L)
 })
 
 test_that("vellumverse.quiet silences the banner but still attaches the core", {
