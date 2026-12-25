@@ -82,6 +82,7 @@ Printing the spec draws it into the active device; that is what the chunk
 below does, and it is the same path a raster file takes.
 
 ```{r raster}
+#| vellumplot.knit_widget: false
 p
 ```
 
