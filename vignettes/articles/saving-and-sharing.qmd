@@ -66,8 +66,8 @@ layout alone, so `scale = 2` is a retina-sharp PNG of the same figure.
 - **SVG** stays sharp at any zoom and keeps its text selectable. It carries the
   plot's alt text (see `plot_alt()`) for screen readers.
 - **TIFF** is the raster journals ask for when they do not take PDF: the same
-  pixels as the PNG, lossless and in RGB, with its resolution recorded so it
-  lands at its physical size. JPEG is not written; a plot's sharp edges and flat
+  pixels as the PNG, lossless; RGB, or RGBA when the background is not
+  opaque; with its resolution recorded so it lands at its physical size. JPEG is not written; a plot's sharp edges and flat
   colours are what JPEG compresses worst.
 - **PDF** is what most journals ask for. It is tagged, with the alt text on the
   figure.
