@@ -30,7 +30,7 @@ on your search path:
 
 library(vellumverse)
 #> ── Attaching packages ────────────────────────────── vellumverse 0.7.0.9000 ──
-#> ✔ vellum 0.23.0.9003 ✔ vellumplot 0.31.0.9001
+#> ✔ vellum 0.23.0.9004 ✔ vellumplot 0.31.0.9001
 #> ✔ vellumwidget 0.22.1.9000
 ```
 

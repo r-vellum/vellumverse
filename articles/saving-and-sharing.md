@@ -16,7 +16,7 @@ p <- vplot(peng, width = 6, height = 4) |>
   labs(title = "Palmer penguins", x = "flipper length (mm)", y = "body mass (g)")
 ```
 
-## One file: PNG, TIFF, SVG, PDF
+## One file: PNG, TIFF, JPEG, SVG, PDF
 
 `render_plot()` is vellumplot’s `ggsave()`: it picks the format from the
 file extension, and every file in this article except the multi-page
@@ -54,8 +54,12 @@ figure.
 - **TIFF** is the raster journals ask for when they do not take PDF: the
   same pixels as the PNG, lossless; RGB, or RGBA when the background is
   not opaque; with its resolution recorded so it lands at its physical
-  size. JPEG is not written; a plot’s sharp edges and flat colours are
-  what JPEG compresses worst.
+  size.
+- **JPEG** is for the upload forms and journals that insist on it:
+  `render_plot(p, "x.jpg", dpi = 300)`. It is lossy, and a plot’s sharp
+  edges and flat colours are what JPEG compresses worst, so prefer PNG
+  or TIFF where you can. `quality` (default 90, from 1 to 100) trades
+  file size for picture; a transparent background is flattened on white.
 - **PDF** is what most journals ask for. It is tagged, with the alt text
   on the figure.
 

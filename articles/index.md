@@ -33,7 +33,7 @@
 - [Saving and
   sharing](https://r-vellum.github.io/vellumverse/articles/saving-and-sharing.md):
 
-  Every way to get a plot out of R: PNG, TIFF, SVG and PDF files,
+  Every way to get a plot out of R: PNG, TIFF, JPEG, SVG and PDF files,
   PowerPoint slides and decks, multi-page PDF reports, a batch of files
   at once, animations, and an interactive widget as a stand-alone HTML
   file.

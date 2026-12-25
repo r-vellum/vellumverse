@@ -121,7 +121,7 @@
 <span>  <span class="fu">mark_point</span><span class="op">(</span>x <span class="op">=</span> <span class="va">flipper_len</span>, y <span class="op">=</span> <span class="va">body_mass</span>, color <span class="op">=</span> <span class="va">species</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Palmer penguins"</span>, x <span class="op">=</span> <span class="st">"flipper length (mm)"</span>, y <span class="op">=</span> <span class="st">"body mass (g)"</span><span class="op">)</span></span></code></pre></div>
 </div>
-<section class="level2"><h2 id="one-file-png-tiff-svg-pdf">One file: PNG, TIFF, SVG, PDF<a class="anchor" aria-label="anchor" href="#one-file-png-tiff-svg-pdf"></a>
+<section class="level2"><h2 id="one-file-png-tiff-jpeg-svg-pdf">One file: PNG, TIFF, JPEG, SVG, PDF<a class="anchor" aria-label="anchor" href="#one-file-png-tiff-jpeg-svg-pdf"></a>
 </h2>
 <p><code>render_plot()</code> is vellumplot’s <code>ggsave()</code>: it picks the format from the file extension, and every file in this article except the multi-page ones can be written with it. The plot’s own <code>width</code> and <code>height</code> (in inches, set in <code>vplot()</code>) are the size of the figure in every format.</p>
 <div class="cell">
@@ -144,7 +144,9 @@
 <li>
 <strong>SVG</strong> stays sharp at any zoom and keeps its text selectable. It carries the plot’s alt text (see <code>plot_alt()</code>) for screen readers.</li>
 <li>
-<strong>TIFF</strong> is the raster journals ask for when they do not take PDF: the same pixels as the PNG, lossless; RGB, or RGBA when the background is not opaque; with its resolution recorded so it lands at its physical size. JPEG is not written; a plot’s sharp edges and flat colours are what JPEG compresses worst.</li>
+<strong>TIFF</strong> is the raster journals ask for when they do not take PDF: the same pixels as the PNG, lossless; RGB, or RGBA when the background is not opaque; with its resolution recorded so it lands at its physical size.</li>
+<li>
+<strong>JPEG</strong> is for the upload forms and journals that insist on it: <code>render_plot(p, "x.jpg", dpi = 300)</code>. It is lossy, and a plot’s sharp edges and flat colours are what JPEG compresses worst, so prefer PNG or TIFF where you can. <code>quality</code> (default 90, from 1 to 100) trades file size for picture; a transparent background is flattened on white.</li>
 <li>
 <strong>PDF</strong> is what most journals ask for. It is tagged, with the alt text on the figure.</li>
 </ul>
