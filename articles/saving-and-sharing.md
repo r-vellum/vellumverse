@@ -16,25 +16,46 @@ p <- vplot(peng, width = 6, height = 4) |>
   labs(title = "Palmer penguins", x = "flipper length (mm)", y = "body mass (g)")
 ```
 
-## One file: PNG, SVG, PDF
+## One file: PNG, TIFF, SVG, PDF
 
-`render_plot()` picks the format from the file extension. The plot’s own
-`width` and `height` (in inches, set in `vplot()`) are the size of the
-figure in every format.
+`render_plot()` is vellumplot’s `ggsave()`: it picks the format from the
+file extension, and every file in this article except the multi-page
+ones can be written with it. The plot’s own `width` and `height` (in
+inches, set in `vplot()`) are the size of the figure in every format.
 
 ``` r
 
 render_plot(p, file.path(out, "penguins.png"))             # raster
 render_plot(p, file.path(out, "penguins.png"), dpi = 300)  # denser raster, same size
+render_plot(p, file.path(out, "penguins.tiff"), dpi = 300) # raster, for a journal
 render_plot(p, file.path(out, "penguins.svg"))             # vector, for the web
 render_plot(p, file.path(out, "penguins.pdf"))             # vector, for print
 ```
+
+`width`, `height` and `units` (`"in"`, `"cm"`, `"mm"` or `"px"`) set the
+size for one file instead, as in `ggsave()`. The plot is laid out at
+that size, so text keeps its point size and takes a bigger share of a
+smaller figure:
+
+``` r
+
+render_plot(p, file.path(out, "penguins-small.png"), width = 8, height = 6, units = "cm", dpi = 300)
+```
+
+`scale` is not `ggsave()`’s: it multiplies the pixels and leaves the
+size and layout alone, so `scale = 2` is a retina-sharp PNG of the same
+figure.
 
 - **PNG** is the one to paste anywhere. `dpi` sets the pixel density:
   the same 6 by 4 inch figure is 576 by 384 pixels at the default 96 dpi
   (set it in `vplot(dpi = )`) and 1800 by 1200 at 300.
 - **SVG** stays sharp at any zoom and keeps its text selectable. It
   carries the plot’s alt text (see `plot_alt()`) for screen readers.
+- **TIFF** is the raster journals ask for when they do not take PDF: the
+  same pixels as the PNG, lossless; RGB, or RGBA when the background is
+  not opaque; with its resolution recorded so it lands at its physical
+  size. JPEG is not written; a plot’s sharp edges and flat colours are
+  what JPEG compresses worst.
 - **PDF** is what most journals ask for. It is tagged, with the alt text
   on the figure.
 
@@ -169,30 +190,45 @@ anim_save(file.path(out, "years.svg"), yearly)
 anim_frame(file.path(out, "years-still.png"), yearly)
 ```
 
+`render_plot(yearly, "years.gif")` writes the same file. Given a plot
+that has a transition but was not animated, a `.gif` or `.apng` path
+animates it with `animate()`’s defaults first; a `.png` or `.svg` path
+draws it still, every state at once.
+
 Video and animated WebP are not written; convert the GIF or animated PNG
 with `ffmpeg` or `magick` if you need them.
 
 ## An interactive widget as an HTML file
 
 `as_widget()` turns the plot into an htmlwidget, with tooltips,
-selection and pan/zoom, that runs in the browser with no R behind it.
-[`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)
-writes it to an HTML file you can email or put on any web server.
-`selfcontained = TRUE` (the default) inlines the JavaScript, so the
-result is a single file; it needs pandoc, which RStudio and Quarto ship.
+selection and pan/zoom, that runs in the browser with no R behind it. An
+`.html` path to `render_plot()` writes that widget to an HTML file you
+can email or put on any web server. The JavaScript is inlined, so the
+result is a single file; that needs pandoc, which RStudio and Quarto
+ship.
 
 ``` r
 
-w <- vplot(peng, width = 6, height = 4) |>
+explore <- vplot(peng, width = 6, height = 4) |>
   mark_point(x = flipper_len, y = body_mass, color = species,
-             tooltip = species, data_id = seq_len(nrow(peng))) |>
-  as_widget()
+             tooltip = species, data_id = seq_len(nrow(peng)))
 
-htmlwidgets::saveWidget(w, file.path(out, "penguins.html"))
+render_plot(explore, file.path(out, "penguins.html"))
 ```
 
-With `selfcontained = FALSE`, the JavaScript goes into a `_files` folder
-next to the HTML file, and the two must travel together.
+Without pandoc, the JavaScript goes into a `_files` folder next to the
+HTML file, and the two must travel together. To set the widget’s
+options, build it yourself and write it with
+[`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html):
+
+``` r
+
+htmlwidgets::saveWidget(as_widget(explore, navigator = TRUE), "penguins.html")
+```
+
+In an HTML Quarto or R Markdown document, a plot like `explore` that
+declares interactivity knits as this widget by itself;
+`options(vellumplot.knit_widget = FALSE)` keeps it an inline SVG.
 
 ## Which format when
 
@@ -200,12 +236,13 @@ next to the HTML file, and the two must travel together.
 |----|----|
 | Paste a figure into a document, chat or slide as a picture | PNG, `render_plot(p, "x.png", dpi = 300)` |
 | A figure for a web page | SVG, `render_plot(p, "x.svg")`, or print it in Quarto |
-| A figure for a journal | PDF, `render_plot(p, "x.pdf")` |
+| A figure for a journal | PDF, `render_plot(p, "x.pdf")`, or TIFF, `render_plot(p, "x.tiff", dpi = 300)` |
+| A figure at a set size | `render_plot(p, "x.png", width = 8, height = 6, units = "cm")` |
 | A slide someone else will edit | `render_plot(p, "x.pptx")`, [`vellum::vl_pptx_pages()`](https://r-vellum.github.io/vellum/reference/vl_pptx_pages.html) or [`vellum::vl_as_dml()`](https://r-vellum.github.io/vellum/reference/vl_as_dml.html) |
 | A report of many plots | [`vl_pdf_pages()`](https://r-vellum.github.io/vellum/reference/vl_pdf_pages.html) |
 | One file per plot, fast | [`vl_render_all()`](https://r-vellum.github.io/vellum/reference/vl_render_all.html) |
-| Movement | `anim_save()` to `.gif`, `.png` or `.svg` |
-| Something readers can explore | `as_widget()` and [`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html) |
+| Movement | `anim_save()` or `render_plot()` to `.gif`, `.png` or `.svg` |
+| Something readers can explore | `render_plot(p, "x.html")`, or `as_widget()` and [`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html) |
 
 Here is what this article wrote:
 
@@ -220,13 +257,15 @@ data.frame(file = files, kB = round(file.size(file.path(out, files)) / 1024, 1))
 #> 3       chinstrap.png  19.7
 #> 4          gentoo.png  25.4
 #> 5  penguins-deck.pptx  14.4
-#> 6       penguins.html 353.5
-#> 7        penguins.pdf  20.2
-#> 8        penguins.png 175.1
-#> 9       penguins.pptx  11.8
-#> 10       penguins.svg  37.0
-#> 11         report.pdf  23.5
-#> 12    years-still.png  14.4
-#> 13          years.gif 361.3
-#> 14          years.svg 192.9
+#> 6  penguins-small.png  72.3
+#> 7       penguins.html 359.3
+#> 8        penguins.pdf  20.2
+#> 9        penguins.png 175.1
+#> 10      penguins.pptx  11.8
+#> 11       penguins.svg  37.0
+#> 12      penguins.tiff 136.6
+#> 13         report.pdf  23.5
+#> 14    years-still.png  14.4
+#> 15          years.gif 361.3
+#> 16          years.svg 192.9
 ```

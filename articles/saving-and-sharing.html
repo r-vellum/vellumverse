@@ -121,28 +121,37 @@
 <span>  <span class="fu">mark_point</span><span class="op">(</span>x <span class="op">=</span> <span class="va">flipper_len</span>, y <span class="op">=</span> <span class="va">body_mass</span>, color <span class="op">=</span> <span class="va">species</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Palmer penguins"</span>, x <span class="op">=</span> <span class="st">"flipper length (mm)"</span>, y <span class="op">=</span> <span class="st">"body mass (g)"</span><span class="op">)</span></span></code></pre></div>
 </div>
-<section class="level2"><h2 id="one-file-png-svg-pdf">One file: PNG, SVG, PDF<a class="anchor" aria-label="anchor" href="#one-file-png-svg-pdf"></a>
+<section class="level2"><h2 id="one-file-png-tiff-svg-pdf">One file: PNG, TIFF, SVG, PDF<a class="anchor" aria-label="anchor" href="#one-file-png-tiff-svg-pdf"></a>
 </h2>
-<p><code>render_plot()</code> picks the format from the file extension. The plot’s own <code>width</code> and <code>height</code> (in inches, set in <code>vplot()</code>) are the size of the figure in every format.</p>
+<p><code>render_plot()</code> is vellumplot’s <code>ggsave()</code>: it picks the format from the file extension, and every file in this article except the multi-page ones can be written with it. The plot’s own <code>width</code> and <code>height</code> (in inches, set in <code>vplot()</code>) are the size of the figure in every format.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">render_plot</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"penguins.png"</span><span class="op">)</span><span class="op">)</span>             <span class="co"># raster</span></span>
 <span><span class="fu">render_plot</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"penguins.png"</span><span class="op">)</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span>  <span class="co"># denser raster, same size</span></span>
+<span><span class="fu">render_plot</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"penguins.tiff"</span><span class="op">)</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span> <span class="co"># raster, for a journal</span></span>
 <span><span class="fu">render_plot</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"penguins.svg"</span><span class="op">)</span><span class="op">)</span>             <span class="co"># vector, for the web</span></span>
 <span><span class="fu">render_plot</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"penguins.pdf"</span><span class="op">)</span><span class="op">)</span>             <span class="co"># vector, for print</span></span></code></pre></div>
 </div>
+<p><code>width</code>, <code>height</code> and <code>units</code> (<code>"in"</code>, <code>"cm"</code>, <code>"mm"</code> or <code>"px"</code>) set the size for one file instead, as in <code>ggsave()</code>. The plot is laid out at that size, so text keeps its point size and takes a bigger share of a smaller figure:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">render_plot</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"penguins-small.png"</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">8</span>, height <span class="op">=</span> <span class="fl">6</span>, units <span class="op">=</span> <span class="st">"cm"</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span></code></pre></div>
+</div>
+<p><code>scale</code> is not <code>ggsave()</code>’s: it multiplies the pixels and leaves the size and layout alone, so <code>scale = 2</code> is a retina-sharp PNG of the same figure.</p>
 <ul>
 <li>
 <strong>PNG</strong> is the one to paste anywhere. <code>dpi</code> sets the pixel density: the same 6 by 4 inch figure is 576 by 384 pixels at the default 96 dpi (set it in <code>vplot(dpi = )</code>) and 1800 by 1200 at 300.</li>
 <li>
 <strong>SVG</strong> stays sharp at any zoom and keeps its text selectable. It carries the plot’s alt text (see <code>plot_alt()</code>) for screen readers.</li>
 <li>
+<strong>TIFF</strong> is the raster journals ask for when they do not take PDF: the same pixels as the PNG, lossless; RGB, or RGBA when the background is not opaque; with its resolution recorded so it lands at its physical size. JPEG is not written; a plot’s sharp edges and flat colours are what JPEG compresses worst.</li>
+<li>
 <strong>PDF</strong> is what most journals ask for. It is tagged, with the alt text on the figure.</li>
 </ul>
 <p><code>text = "outline"</code> writes SVG text as glyph outlines instead, so the file looks the same on a machine without the font, at the cost of selectable text.</p>
 <p>To put a plot inside an HTML page or a table cell rather than in a file, <code>plot_svg()</code> returns the SVG as a string. In a Quarto or R Markdown document you need neither: printing a plot in an HTML document embeds it as an inline SVG.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">svg</span> <span class="op">&lt;-</span> <span class="fu">plot_svg</span><span class="op">(</span><span class="va">p</span>, inline <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/substr.html" class="external-link">substr</a></span><span class="op">(</span><span class="va">svg</span>, <span class="fl">1</span>, <span class="fl">60</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "&lt;svg xmlns=\"http://www.w3.org/2000/svg\" width=\"576\" height=\""</span></span></code></pre></div>
@@ -151,12 +160,12 @@
 </h2>
 <p>A <code>.pptx</code> path writes a one-slide presentation of <strong>editable shapes</strong>: every point and bar is a shape, and every label a text box you can retype in PowerPoint, Keynote or LibreOffice.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">render_plot</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"penguins.pptx"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>For a deck, <code><a href="https://r-vellum.github.io/vellum/reference/vl_pptx_pages.html" class="external-link">vellum::vl_pptx_pages()</a></code> writes one slide per plot:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu">vplot</span><span class="op">(</span><span class="va">peng</span>, width <span class="op">=</span> <span class="fl">6</span>, height <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mark_bar</span><span class="op">(</span>x <span class="op">=</span> <span class="va">island</span>, fill <span class="op">=</span> <span class="va">species</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Where each species was sampled"</span><span class="op">)</span></span>
@@ -168,12 +177,12 @@
 </h2>
 <p><code><a href="https://r-vellum.github.io/vellum/reference/vl_pdf_pages.html" class="external-link">vl_pdf_pages()</a></code> writes a list of plots into one PDF, one plot per page. Each page keeps its own plot’s size.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vl_pdf_pages.html" class="external-link">vl_pdf_pages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">p</span>, <span class="va">p2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"report.pdf"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>Given a single <em>faceted</em> plot instead, it writes one page per facet, each with its own scales:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">by_island</span> <span class="op">&lt;-</span> <span class="fu">vplot</span><span class="op">(</span><span class="va">peng</span>, width <span class="op">=</span> <span class="fl">6</span>, height <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mark_point</span><span class="op">(</span>x <span class="op">=</span> <span class="va">flipper_len</span>, y <span class="op">=</span> <span class="va">body_mass</span>, color <span class="op">=</span> <span class="va">species</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="op">~</span><span class="va">island</span><span class="op">)</span></span>
@@ -184,7 +193,7 @@
 </h2>
 <p><code><a href="https://r-vellum.github.io/vellum/reference/vl_render_all.html" class="external-link">vl_render_all()</a></code> renders a list of plots to a list of paths. On Linux it spreads them across CPU cores; on macOS it renders them in turn unless you give <code>workers</code>, since forked workers can crash in the system font library there; on Windows it renders them one after another. Each path’s extension picks its format, so one call can write PNGs and PDFs together. The files are the same, byte for byte, as rendering the plots one at a time.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plots</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">peng</span><span class="op">$</span><span class="va">species</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu">vplot</span><span class="op">(</span><span class="va">peng</span><span class="op">[</span><span class="va">peng</span><span class="op">$</span><span class="va">species</span> <span class="op">==</span> <span class="va">s</span>, <span class="op">]</span>, width <span class="op">=</span> <span class="fl">6</span>, height <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu">mark_point</span><span class="op">(</span>x <span class="op">=</span> <span class="va">flipper_len</span>, y <span class="op">=</span> <span class="va">body_mass</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -198,7 +207,7 @@
 </div>
 <p>With a <strong>named</strong> list, <code>paths</code> can instead be a single existing directory, and each plot is written there as <code>&lt;name&gt;.png</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">plots</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">peng</span><span class="op">$</span><span class="va">species</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">by_name</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"by-name"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="va">by_name</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -211,7 +220,7 @@
 </h2>
 <p><code>animate()</code> turns a plot with a transition into an animation, and <code>anim_save()</code> writes it. The extension picks the format: <code>.gif</code>, <code>.png</code> (an animated PNG, full-colour and lossless) or <code>.svg</code> (an animated SVG, vector at any size, best for a few moving marks). <code>anim_frame()</code> saves one frame as a still, for a poster or a thumbnail.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mass</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">body_mass</span> <span class="op">~</span> <span class="va">species</span> <span class="op">+</span> <span class="va">year</span>, data <span class="op">=</span> <span class="va">peng</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">yearly</span> <span class="op">&lt;-</span> <span class="fu">vplot</span><span class="op">(</span><span class="va">mass</span>, width <span class="op">=</span> <span class="fl">6</span>, height <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -224,20 +233,25 @@
 <span><span class="fu">anim_save</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"years.svg"</span><span class="op">)</span>, <span class="va">yearly</span><span class="op">)</span></span>
 <span><span class="fu">anim_frame</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"years-still.png"</span><span class="op">)</span>, <span class="va">yearly</span><span class="op">)</span></span></code></pre></div>
 </div>
+<p><code>render_plot(yearly, "years.gif")</code> writes the same file. Given a plot that has a transition but was not animated, a <code>.gif</code> or <code>.apng</code> path animates it with <code>animate()</code>’s defaults first; a <code>.png</code> or <code>.svg</code> path draws it still, every state at once.</p>
 <p>Video and animated WebP are not written; convert the GIF or animated PNG with <code>ffmpeg</code> or <code>magick</code> if you need them.</p>
 </section><section class="level2"><h2 id="an-interactive-widget-as-an-html-file">An interactive widget as an HTML file<a class="anchor" aria-label="anchor" href="#an-interactive-widget-as-an-html-file"></a>
 </h2>
-<p><code>as_widget()</code> turns the plot into an htmlwidget, with tooltips, selection and pan/zoom, that runs in the browser with no R behind it. <code><a href="https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html" class="external-link">htmlwidgets::saveWidget()</a></code> writes it to an HTML file you can email or put on any web server. <code>selfcontained = TRUE</code> (the default) inlines the JavaScript, so the result is a single file; it needs pandoc, which RStudio and Quarto ship.</p>
+<p><code>as_widget()</code> turns the plot into an htmlwidget, with tooltips, selection and pan/zoom, that runs in the browser with no R behind it. An <code>.html</code> path to <code>render_plot()</code> writes that widget to an HTML file you can email or put on any web server. The JavaScript is inlined, so the result is a single file; that needs pandoc, which RStudio and Quarto ship.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu">vplot</span><span class="op">(</span><span class="va">peng</span>, width <span class="op">=</span> <span class="fl">6</span>, height <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">explore</span> <span class="op">&lt;-</span> <span class="fu">vplot</span><span class="op">(</span><span class="va">peng</span>, width <span class="op">=</span> <span class="fl">6</span>, height <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mark_point</span><span class="op">(</span>x <span class="op">=</span> <span class="va">flipper_len</span>, y <span class="op">=</span> <span class="va">body_mass</span>, color <span class="op">=</span> <span class="va">species</span>,</span>
-<span>             tooltip <span class="op">=</span> <span class="va">species</span>, data_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">peng</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">as_widget</span><span class="op">(</span><span class="op">)</span></span>
+<span>             tooltip <span class="op">=</span> <span class="va">species</span>, data_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">peng</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">htmlwidgets</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html" class="external-link">saveWidget</a></span><span class="op">(</span><span class="va">w</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"penguins.html"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">render_plot</span><span class="op">(</span><span class="va">explore</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"penguins.html"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
-<p>With <code>selfcontained = FALSE</code>, the JavaScript goes into a <code>_files</code> folder next to the HTML file, and the two must travel together.</p>
+<p>Without pandoc, the JavaScript goes into a <code>_files</code> folder next to the HTML file, and the two must travel together. To set the widget’s options, build it yourself and write it with <code><a href="https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html" class="external-link">htmlwidgets::saveWidget()</a></code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">htmlwidgets</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html" class="external-link">saveWidget</a></span><span class="op">(</span><span class="fu">as_widget</span><span class="op">(</span><span class="va">explore</span>, navigator <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="st">"penguins.html"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<p>In an HTML Quarto or R Markdown document, a plot like <code>explore</code> that declares interactivity knits as this widget by itself; <code>options(vellumplot.knit_widget = FALSE)</code> keeps it an inline SVG.</p>
 </section><section class="level2"><h2 id="which-format-when">Which format when<a class="anchor" aria-label="anchor" href="#which-format-when"></a>
 </h2>
 <table class="table caption-top">
@@ -261,40 +275,44 @@
 </tr>
 <tr class="odd">
 <td>A figure for a journal</td>
-<td>PDF, <code>render_plot(p, "x.pdf")</code>
+<td>PDF, <code>render_plot(p, "x.pdf")</code>, or TIFF, <code>render_plot(p, "x.tiff", dpi = 300)</code>
 </td>
 </tr>
 <tr class="even">
+<td>A figure at a set size</td>
+<td><code>render_plot(p, "x.png", width = 8, height = 6, units = "cm")</code></td>
+</tr>
+<tr class="odd">
 <td>A slide someone else will edit</td>
 <td>
 <code>render_plot(p, "x.pptx")</code>, <code><a href="https://r-vellum.github.io/vellum/reference/vl_pptx_pages.html" class="external-link">vellum::vl_pptx_pages()</a></code> or <code><a href="https://r-vellum.github.io/vellum/reference/vl_as_dml.html" class="external-link">vellum::vl_as_dml()</a></code>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>A report of many plots</td>
 <td><code><a href="https://r-vellum.github.io/vellum/reference/vl_pdf_pages.html" class="external-link">vl_pdf_pages()</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>One file per plot, fast</td>
 <td><code><a href="https://r-vellum.github.io/vellum/reference/vl_render_all.html" class="external-link">vl_render_all()</a></code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Movement</td>
 <td>
-<code>anim_save()</code> to <code>.gif</code>, <code>.png</code> or <code>.svg</code>
+<code>anim_save()</code> or <code>render_plot()</code> to <code>.gif</code>, <code>.png</code> or <code>.svg</code>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Something readers can explore</td>
 <td>
-<code>as_widget()</code> and <code><a href="https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html" class="external-link">htmlwidgets::saveWidget()</a></code>
+<code>render_plot(p, "x.html")</code>, or <code>as_widget()</code> and <code><a href="https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html" class="external-link">htmlwidgets::saveWidget()</a></code>
 </td>
 </tr>
 </tbody>
 </table>
 <p>Here is what this article wrote:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="va">files</span> <span class="op">&lt;-</span> <span class="va">files</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.exists</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="va">files</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>file <span class="op">=</span> <span class="va">files</span>, kB <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.info.html" class="external-link">file.size</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out</span>, <span class="va">files</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1024</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -304,15 +322,17 @@
 <span><span class="co">#&gt; 3       chinstrap.png  19.7</span></span>
 <span><span class="co">#&gt; 4          gentoo.png  25.4</span></span>
 <span><span class="co">#&gt; 5  penguins-deck.pptx  14.4</span></span>
-<span><span class="co">#&gt; 6       penguins.html 353.5</span></span>
-<span><span class="co">#&gt; 7        penguins.pdf  20.2</span></span>
-<span><span class="co">#&gt; 8        penguins.png 175.1</span></span>
-<span><span class="co">#&gt; 9       penguins.pptx  11.8</span></span>
-<span><span class="co">#&gt; 10       penguins.svg  37.0</span></span>
-<span><span class="co">#&gt; 11         report.pdf  23.5</span></span>
-<span><span class="co">#&gt; 12    years-still.png  14.4</span></span>
-<span><span class="co">#&gt; 13          years.gif 361.3</span></span>
-<span><span class="co">#&gt; 14          years.svg 192.9</span></span></code></pre></div>
+<span><span class="co">#&gt; 6  penguins-small.png  72.3</span></span>
+<span><span class="co">#&gt; 7       penguins.html 359.3</span></span>
+<span><span class="co">#&gt; 8        penguins.pdf  20.2</span></span>
+<span><span class="co">#&gt; 9        penguins.png 175.1</span></span>
+<span><span class="co">#&gt; 10      penguins.pptx  11.8</span></span>
+<span><span class="co">#&gt; 11       penguins.svg  37.0</span></span>
+<span><span class="co">#&gt; 12      penguins.tiff 136.6</span></span>
+<span><span class="co">#&gt; 13         report.pdf  23.5</span></span>
+<span><span class="co">#&gt; 14    years-still.png  14.4</span></span>
+<span><span class="co">#&gt; 15          years.gif 361.3</span></span>
+<span><span class="co">#&gt; 16          years.svg 192.9</span></span></code></pre></div>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
