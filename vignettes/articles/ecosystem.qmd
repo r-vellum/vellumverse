@@ -7,16 +7,11 @@ description: >
 
 ```{r}
 #| include: false
-have_all <- all(vapply(
-  c("vellum", "vellumplot", "vellumwidget"),
-  requireNamespace, logical(1), quietly = TRUE
-))
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
   fig.retina = 2,
-  out.width = "100%",
-  eval = have_all
+  out.width = "100%"
 )
 ```
 

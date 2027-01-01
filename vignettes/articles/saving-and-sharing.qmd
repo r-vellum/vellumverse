@@ -8,16 +8,11 @@ description: >
 
 ```{r}
 #| include: false
-have_all <- all(vapply(
-  c("vellum", "vellumplot", "vellumwidget"),
-  requireNamespace, logical(1), quietly = TRUE
-))
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>",
-  eval = have_all
+  comment = "#>"
 )
-if (have_all) suppressMessages(library(vellumverse))
+suppressMessages(library(vellumverse))
 ```
 
 A plot is a spec until you ask for a file. This article is the list of files you
@@ -204,7 +199,7 @@ server. The JavaScript is inlined, so the result is a single file; that needs
 pandoc, which RStudio and Quarto ship.
 
 ```{r}
-#| eval: !expr have_all && rmarkdown::pandoc_available()
+#| eval: !expr rmarkdown::pandoc_available()
 explore <- vplot(peng, width = 6, height = 4) |>
   mark_point(x = flipper_len, y = body_mass, color = species,
              tooltip = species, data_id = seq_len(nrow(peng)))
