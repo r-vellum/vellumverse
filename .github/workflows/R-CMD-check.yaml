@@ -65,13 +65,15 @@ jobs:
       # the floor in DESCRIPTION (a package without a floor takes any
       # version). r-universe lags main by an hour or two, so a binary whose
       # commit is behind main is still used, and the notice says so: a PR
-      # that needs a newer sibling raises the floor. Otherwise the job builds
-      # them from GitHub as `Remotes:` says: when a binary is missing or
-      # below the floor, for a ref pinned in `Remotes:`, when the check
-      # itself fails (its error goes into the notice), and on the nightly and
-      # manual runs, which test against the siblings' main. For the binaries
-      # this step drops those `Remotes:` entries from the job's copy of
-      # DESCRIPTION and adds r-universe's binary repository to the
+      # that needs a newer sibling raises the floor, its only way to force a
+      # source build (vellumverse reads no `<pkg>-ref:` lines; a sibling
+      # change without a version bump waits for r-universe). Otherwise the
+      # job builds them from GitHub as `Remotes:` says: when a binary is
+      # missing or below the floor, for a ref pinned in `Remotes:`, when the
+      # check itself fails (its error goes into the notice), and on the
+      # nightly and manual runs, which test against the siblings' main. For
+      # the binaries this step drops those `Remotes:` entries from the job's
+      # copy of DESCRIPTION and adds r-universe's binary repository to the
       # repositories.
       - name: Binary or source r-vellum dependencies
         id: deps
@@ -157,6 +159,14 @@ jobs:
             Rscript "$RUNNER_TEMP/universe-deps.R" strip
             echo "options(repos = c(getOption(\"repos\"), vellum = \"$REPO\"))" >> ~/.Rprofile
             echo "source=false" >> "$GITHUB_OUTPUT"
+            # pak records a binary's version as its RemoteSha, so a library
+            # restored from the cache would keep an older binary of the same
+            # dev version; `?reinstall` fetches the current one every run.
+            {
+              echo "reinstall<<REINSTALL_EOF"
+              while read -r p version; do echo "$p=?reinstall"; done < "$RUNNER_TEMP/universe.txt"
+              echo "REINSTALL_EOF"
+            } >> "$GITHUB_OUTPUT"
             Rscript -e 'cat("repos:", getOption("repos"), "\n")'
             echo "::notice::r-vellum dependencies from r-universe binaries: $built_from"
           else
@@ -176,7 +186,9 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: |
+            any::rcmdcheck
+            ${{ steps.deps.outputs.reinstall }}
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2

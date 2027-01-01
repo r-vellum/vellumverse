@@ -129,6 +129,14 @@ jobs:
             Rscript "$RUNNER_TEMP/universe-deps.R" strip
             echo "options(repos = c(getOption(\"repos\"), vellum = \"$REPO\"))" >> ~/.Rprofile
             echo "source=false" >> "$GITHUB_OUTPUT"
+            # pak records a binary's version as its RemoteSha, so a library
+            # restored from the cache would keep an older binary of the same
+            # dev version; `?reinstall` fetches the current one every run.
+            {
+              echo "reinstall<<REINSTALL_EOF"
+              while read -r p version; do echo "$p=?reinstall"; done < "$RUNNER_TEMP/universe.txt"
+              echo "REINSTALL_EOF"
+            } >> "$GITHUB_OUTPUT"
             Rscript -e 'cat("repos:", getOption("repos"), "\n")'
             echo "::notice::r-vellum dependencies from r-universe binaries: $built_from"
           else
@@ -148,7 +156,11 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, any::quarto, local::.
+          extra-packages: |
+            any::pkgdown
+            any::quarto
+            local::.
+            ${{ steps.deps.outputs.reinstall }}
           needs: website
 
       - name: Build site
