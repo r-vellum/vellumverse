@@ -9,15 +9,18 @@ vellumverse_attach_message <- function(to_load) {
     width = banner_width()
   )
 
+  # Pad the names over the whole vector so every version starts at the same
+  # offset within its cell.
+  names <- format(to_load)
   versions <- vapply(
-    to_load,
-    function(pkg) {
+    seq_along(to_load),
+    function(i) {
       paste0(
         cli::col_green(cli::symbol$tick),
         " ",
-        cli::col_blue(format(pkg)),
+        cli::col_blue(names[[i]]),
         " ",
-        cli::ansi_align(package_version_string(pkg), width = 12)
+        cli::ansi_align(package_version_string(to_load[[i]]), width = 12)
       )
     },
     character(1)

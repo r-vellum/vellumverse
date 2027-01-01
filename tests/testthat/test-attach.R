@@ -14,6 +14,21 @@ test_that("the attach message names the packages being loaded", {
   expect_true(any(grepl("vellumplot", msg)))
 })
 
+test_that("the attach message starts every version at the same offset", {
+  local_reproducible_output(width = 200)
+  pkgs <- c("vellum", "vellumplot", "vellumwidget")
+  msg <- cli::ansi_strip(vellumverse_attach_message(pkgs))
+  cells <- unlist(strsplit(msg[-1], cli::symbol$tick, fixed = TRUE))
+  cells <- cells[nzchar(trimws(cells))]
+  expect_length(cells, 3L)
+  offsets <- vapply(
+    cells,
+    function(cell) regexpr("[0-9]", cell)[[1]],
+    integer(1)
+  )
+  expect_length(unique(offsets), 1L)
+})
+
 test_that("nothing to attach yields no message", {
   expect_null(vellumverse_attach_message(character()))
 })
