@@ -18,14 +18,14 @@ BugReports: https://github.com/r-vellum/vellumverse/issues
 Depends:
     R (>= 4.2)
 Imports:
-    cli,
+    cli (>= 3.4.0),
     vellumwidget (>= 0.22.1),
     vellumplot (>= 0.31.0),
     stats,
     utils,
     vellum (>= 0.23.0.9001)
 Suggests:
-    testthat (>= 3.0.0),
+    testthat (>= 3.1.7),
     withr
 Remotes:
     r-vellum/vellumwidget,
