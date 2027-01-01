@@ -46,6 +46,26 @@ library(vellumverse)
 You now have `vplot()` and the marks (from `vellumplot`), the scene and rendering
 primitives (from `vellum`), and `as_widget()` (from `vellumwidget`).
 
+### Functions it masks
+
+`vellumplot` masks most of `ggplot2` on purpose, and the banner collapses
+those clashes into one line. Four other names can surprise you, because
+packages you may have attached earlier use them too:
+
+- `render()` masks `rmarkdown::render()`,
+- `describe()` masks `testthat::describe()`,
+- `spread()` masks `tidyr::spread()`,
+- `vars()` (from `vellumplot`) masks `dplyr::vars()`.
+
+The first three are deprecated `vellum` aliases of `vl_render()`,
+`vl_describe()` and `vl_spread()`, kept for one release while code moves to
+the `vl_` names, and they go away after it. Until then, after
+`library(rmarkdown)` and `library(vellumverse)` a bare `render(f, quiet = TRUE)`
+reaches `vellum`'s alias and fails with "unused argument". Call the other
+package's function with its namespace, `rmarkdown::render()`,
+`testthat::describe()` or `tidyr::spread()`, or attach that package after
+`vellumverse`. `vellumverse_conflicts()` lists every clash in your session.
+
 ## Your first plot
 
 Every plot starts with `vplot()` on a data frame, then adds a *mark*. A mark
