@@ -128,7 +128,21 @@
 <span><span class="co">#&gt; ✔ vellumwidget 0.22.1.9000</span></span></code></pre></div>
 </div>
 <p>You now have <code>vplot()</code> and the marks (from <code>vellumplot</code>), the scene and rendering primitives (from <code>vellum</code>), and <code>as_widget()</code> (from <code>vellumwidget</code>).</p>
-</section><section class="level2"><h2 id="your-first-plot">Your first plot<a class="anchor" aria-label="anchor" href="#your-first-plot"></a>
+<section class="level3"><h3 id="functions-it-masks">Functions it masks<a class="anchor" aria-label="anchor" href="#functions-it-masks"></a>
+</h3>
+<p><code>vellumplot</code> masks most of <code>ggplot2</code> on purpose, and the banner collapses those clashes into one line. Four other names can surprise you, because packages you may have attached earlier use them too:</p>
+<ul>
+<li>
+<code><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">render()</a></code> masks <code><a href="https://pkgs.rstudio.com/rmarkdown/reference/render.html" class="external-link">rmarkdown::render()</a></code>,</li>
+<li>
+<code><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">describe()</a></code> masks <code><a href="https://testthat.r-lib.org/reference/describe.html" class="external-link">testthat::describe()</a></code>,</li>
+<li>
+<code><a href="https://r-vellum.github.io/vellum/reference/vellum-deprecated.html" class="external-link">spread()</a></code> masks <code>tidyr::spread()</code>,</li>
+<li>
+<code>vars()</code> (from <code>vellumplot</code>) masks <code>dplyr::vars()</code>.</li>
+</ul>
+<p>The first three are deprecated <code>vellum</code> aliases of <code><a href="https://r-vellum.github.io/vellum/reference/vl_scene.html" class="external-link">vl_render()</a></code>, <code><a href="https://r-vellum.github.io/vellum/reference/vl_describe.html" class="external-link">vl_describe()</a></code> and <code><a href="https://r-vellum.github.io/vellum/reference/vl_spread.html" class="external-link">vl_spread()</a></code>, kept for one release while code moves to the <code>vl_</code> names, and they go away after it. Until then, after <code><a href="https://github.com/rstudio/rmarkdown" class="external-link">library(rmarkdown)</a></code> and <code><a href="https://r-vellum.github.io/vellumverse/">library(vellumverse)</a></code> a bare <code>render(f, quiet = TRUE)</code> reaches <code>vellum</code>’s alias and fails with “unused argument”. Call the other package’s function with its namespace, <code><a href="https://pkgs.rstudio.com/rmarkdown/reference/render.html" class="external-link">rmarkdown::render()</a></code>, <code><a href="https://testthat.r-lib.org/reference/describe.html" class="external-link">testthat::describe()</a></code> or <code>tidyr::spread()</code>, or attach that package after <code>vellumverse</code>. <code><a href="../reference/vellumverse_conflicts.html">vellumverse_conflicts()</a></code> lists every clash in your session.</p>
+</section></section><section class="level2"><h2 id="your-first-plot">Your first plot<a class="anchor" aria-label="anchor" href="#your-first-plot"></a>
 </h2>
 <p>Every plot starts with <code>vplot()</code> on a data frame, then adds a <em>mark</em>. A mark maps columns to visual channels (position, colour, size), and the arguments are ordinary column names, evaluated in the data:</p>
 <div class="cell">

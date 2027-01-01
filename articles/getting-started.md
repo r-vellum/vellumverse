@@ -38,6 +38,39 @@ You now have `vplot()` and the marks (from `vellumplot`), the scene and
 rendering primitives (from `vellum`), and `as_widget()` (from
 `vellumwidget`).
 
+### Functions it masks
+
+`vellumplot` masks most of `ggplot2` on purpose, and the banner
+collapses those clashes into one line. Four other names can surprise
+you, because packages you may have attached earlier use them too:
+
+- [`render()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+  masks
+  [`rmarkdown::render()`](https://pkgs.rstudio.com/rmarkdown/reference/render.html),
+- [`describe()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+  masks
+  [`testthat::describe()`](https://testthat.r-lib.org/reference/describe.html),
+- [`spread()`](https://r-vellum.github.io/vellum/reference/vellum-deprecated.html)
+  masks `tidyr::spread()`,
+- `vars()` (from `vellumplot`) masks `dplyr::vars()`.
+
+The first three are deprecated `vellum` aliases of
+[`vl_render()`](https://r-vellum.github.io/vellum/reference/vl_scene.html),
+[`vl_describe()`](https://r-vellum.github.io/vellum/reference/vl_describe.html)
+and
+[`vl_spread()`](https://r-vellum.github.io/vellum/reference/vl_spread.html),
+kept for one release while code moves to the `vl_` names, and they go
+away after it. Until then, after
+[`library(rmarkdown)`](https://github.com/rstudio/rmarkdown) and
+[`library(vellumverse)`](https://r-vellum.github.io/vellumverse/) a bare
+`render(f, quiet = TRUE)` reaches `vellum`’s alias and fails with
+“unused argument”. Call the other package’s function with its namespace,
+[`rmarkdown::render()`](https://pkgs.rstudio.com/rmarkdown/reference/render.html),
+[`testthat::describe()`](https://testthat.r-lib.org/reference/describe.html)
+or `tidyr::spread()`, or attach that package after `vellumverse`.
+[`vellumverse_conflicts()`](https://r-vellum.github.io/vellumverse/reference/vellumverse_conflicts.md)
+lists every clash in your session.
+
 ## Your first plot
 
 Every plot starts with `vplot()` on a data frame, then adds a *mark*. A

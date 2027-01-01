@@ -262,7 +262,7 @@ data.frame(file = files, kB = round(file.size(file.path(out, files)) / 1024, 1))
 #> 4          gentoo.png  25.4
 #> 5  penguins-deck.pptx  14.4
 #> 6  penguins-small.png  72.3
-#> 7       penguins.html 363.1
+#> 7       penguins.html 363.6
 #> 8        penguins.pdf  20.2
 #> 9        penguins.png 175.1
 #> 10      penguins.pptx  11.8

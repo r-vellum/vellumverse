@@ -1,5 +1,28 @@
 # vellumverse: agent notes
 
+## Source comments
+
+- Comments in `R/` and `tools/` explain why the code does what it does,
+  in the present tense. They do not cite tracker ids (VV-, VW-, VP-,
+  VL-, VR-, X-, D-, F-), sprints or review rounds, and do not narrate
+  history; those belong in PR bodies. A GitHub issue link (`#123`) may
+  stay where it explains why.
+
+## Tests
+
+- `tests/testthat/test-<file>.R` tests `R/<file>.R`; a file past ~1,500
+  lines splits as `test-<file>-<topic>.R`.
+- Name each test, and write each comment, after the behaviour it checks.
+  No tracker ids, sprint or review-round numbers, and no “fix”, “audit”
+  or “regression for” wording; a GitHub issue link (`#123`) may stay
+  where it explains why a test exists.
+- Shared helpers live in `tests/testthat/helper-*.R`; do not redefine
+  them locally in a test file.
+- Snapshots in `_snaps/<file>.md` follow their test file and test name:
+  renaming either renames the snapshot, and the snapshot content must
+  not change in a rename. Leave no orphaned snapshots or `.new.md`
+  files.
+
 ## Commit messages and PR titles (NEWS.md via fledge)
 
 NEWS.md is built by fledge from the squash-merged PR titles, so every PR
