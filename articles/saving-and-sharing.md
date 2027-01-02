@@ -257,19 +257,19 @@ files <- files[!dir.exists(file.path(out, files))]
 data.frame(file = files, kB = round(file.size(file.path(out, files)) / 1024, 1))
 #>                  file    kB
 #> 1          adelie.png  27.8
-#> 2       by-island.pdf  24.3
+#> 2       by-island.pdf  24.5
 #> 3       chinstrap.png  19.7
 #> 4          gentoo.png  25.4
-#> 5  penguins-deck.pptx  14.4
-#> 6  penguins-small.png  72.3
-#> 7       penguins.html 363.6
-#> 8        penguins.pdf  20.2
-#> 9        penguins.png 175.1
+#> 5  penguins-deck.pptx  14.5
+#> 6  penguins-small.png  72.6
+#> 7       penguins.html 365.3
+#> 8        penguins.pdf  20.3
+#> 9        penguins.png 175.2
 #> 10      penguins.pptx  11.8
-#> 11       penguins.svg  37.0
-#> 12      penguins.tiff 136.6
-#> 13         report.pdf  23.5
+#> 11       penguins.svg  37.2
+#> 12      penguins.tiff 137.0
+#> 13         report.pdf  23.6
 #> 14    years-still.png  14.4
 #> 15          years.gif 361.3
-#> 16          years.svg 192.9
+#> 16          years.svg 200.5
 ```

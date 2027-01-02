@@ -145,7 +145,7 @@
 <p>Because text is measurable at construction, layout can be solved as an explicit, pure pass keyed on the device size and viewport scales, and the result cached. Resizing becomes relayout plus re-raster, rather than replaying interpreted R. This is the performance story and the predictability story at once: the same inputs always produce the same layout, and the layout is a value you can compute without drawing.</p>
 <p>“Measurable at construction” is meant literally, and it is the one claim in this article worth checking yourself:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vl_strwidth.html" class="external-link">vl_strwidth</a></span><span class="op">(</span><span class="st">"Population growth"</span>, unit <span class="op">=</span> <span class="st">"mm"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://r-vellum.github.io/vellum/reference/vl_strwidth.html" class="external-link">vl_strwidth</a></span><span class="op">(</span><span class="st">"Population growth"</span>, units <span class="op">=</span> <span class="st">"mm"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 33.8832</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">dev.cur</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; null device</span></span></code></pre></div>

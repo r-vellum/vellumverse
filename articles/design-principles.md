@@ -118,7 +118,7 @@ in this article worth checking yourself:
 
 ``` r
 
-vl_strwidth("Population growth", unit = "mm")
+vl_strwidth("Population growth", units = "mm")
 #> 33.8832
 dev.cur()
 #> null device
